@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aerial Log | Flight Systems</title>
+    <link rel="icon" href="../images/aeriallog-logo.png">
+    <link rel="stylesheet" href="aeral_pilot.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar" aria-label="Navigation principale">
+            <a class="brand" href="./" aria-label="Aerial Log, accueil">
+                <img class="brand-logo" src="../images/aeriallog-logo.png" alt="Aerial Log">
+            </a>
+
+            <p class="sidebar-label">ANALYSE</p>
+            <nav class="sidebar-nav" role="tablist" aria-label="Modules d’analyse">
+                <button id="tab-hardware" class="nav-item active" type="button" role="tab" aria-selected="true" aria-controls="panel-hardware" data-tool="hardware" aria-label="Hardware Report">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h8"></path></svg>
+                    <span class="nav-copy">Hardware Report</span>
+                    <small id="status-hardware" class="nav-status">PRÊT</small>
+                </button>
+                <button id="tab-fastlog" class="nav-item" type="button" role="tab" aria-selected="false" aria-controls="panel-fastlog" data-tool="fastlog" aria-label="FastLog">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6M4 18h16M7 14l4-4 3 2 5-6"></path><circle cx="7" cy="14" r="1"></circle><circle cx="11" cy="10" r="1"></circle><circle cx="14" cy="12" r="1"></circle><circle cx="19" cy="6" r="1"></circle></svg>
+                    <span class="nav-copy">FastLog</span>
+                    <small id="status-fastlog" class="nav-status">PRÊT</small>
+                </button>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+            <section class="privacy-card" aria-label="Confidentialité">
+                <span class="privacy-indicator" aria-hidden="true"></span>
+                <div><strong>Session locale</strong><p>Les fichiers restent sur cet appareil.</p></div>
+            </section>
+            <div class="sidebar-footer"><span>AERIAL LOG</span><span>LOCAL ENGINE</span></div>
+        </aside>
+
+        <div class="app-shell">
+            <header class="topbar">
+                <p class="breadcrumb"><span>PLATEFORME</span><span class="breadcrumb-divider">/</span><strong id="active-breadcrumb">Hardware Report</strong></p>
+                <span class="system-state"><i aria-hidden="true"></i> TRAITEMENT LOCAL</span>
+            </header>
+
+            <main class="main-content">
+                <section class="page-heading">
+                    <div>
+                        <p class="eyebrow">AERIAL LOG <span>/</span> ESPACE D’ANALYSE</p>
+                        <h1>Centre de diagnostic</h1>
+                        <p>Matériel, paramètres et journaux de vol dans un seul espace de travail.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <input id="shared-file" type="file" accept=".bin,.param,.parm" hidden>
+                        <button id="choose-file" class="button button-primary" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"></path></svg>
+                            Charger un fichier
+                        </button>
+                    </div>
+                </section>
+
+                <section class="summary-grid" aria-label="État de l’analyse">
+                    <article class="summary-card">
+                        <span class="card-label">FICHIER SÉLECTIONNÉ</span>
+                        <strong id="file-name" class="card-value">Aucun fichier chargé</strong>
+                        <small id="file-size">Formats : .bin, .param, .parm</small>
+                    </article>
+                    <article class="summary-card">
+                        <span class="card-label">MODULE ACTIF</span>
+                        <strong id="active-tool-name" class="card-value">Hardware Report</strong>
+                        <small id="active-tool-detail">Analyse matérielle et conformité</small>
+                    </article>
+                    <article class="summary-card status-card">
+                        <span class="card-label">ÉTAT DE LA SESSION</span>
+                        <strong id="app-status" class="card-value" role="status" aria-live="polite">Prêt pour une analyse</strong>
+                        <small>Vos données ne sont pas envoyées en ligne</small>
+                    </article>
+                </section>
+
+                <section class="workspace" aria-label="Espace d’analyse">
+                    <header class="workspace-header">
+                        <div class="workspace-heading">
+                            <span class="workspace-mark" aria-hidden="true"></span>
+                            <div>
+                                <span class="workspace-label">MODULE D’ANALYSE</span>
+                                <h2 id="workspace-title">Hardware Report</h2>
+                                <p id="workspace-description">Inventaire matériel, paramètres et conformité.</p>
+                            </div>
+                        </div>
+                        <button id="analyze-file" class="button button-secondary" type="button" disabled>Analyser le fichier</button>
+                    </header>
+
+                    <section id="panel-hardware" class="tool-panel active" role="tabpanel" aria-labelledby="tab-hardware">
+                        <iframe id="frame-hardware" title="Analyse Hardware Report" src="../HardwareReport/?embedded=1"></iframe>
+                    </section>
+                    <section id="panel-fastlog" class="tool-panel" role="tabpanel" aria-labelledby="tab-fastlog" hidden>
+                        <iframe id="frame-fastlog" title="Analyse FastLog" src="../FastLog/?embedded=1"></iframe>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="aeral_pilot.js"></script>
+</body>
+</html>

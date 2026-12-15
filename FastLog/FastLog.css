@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    padding: 24px;
+    color: #17212b;
+    background: #f3f6f8;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.fastlog-header,
+.fastlog-toolbar,
+.fastlog-profiles {
+    width: min(1200px, 100%);
+    margin: 0 auto 20px;
+}
+
+.fastlog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.fastlog-header a {
+    color: #245c86;
+}
+
+.fastlog-toolbar,
+.fastlog-profiles {
+    padding: 18px;
+    border: 1px solid #d5dee6;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.fastlog-toolbar,
+.fastlog-profile-actions,
+.fastlog-profile-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.fastlog-toolbar button,
+.fastlog-profiles button,
+.fastlog-profiles input,
+.fastlog-profiles select {
+    padding: 8px 10px;
+    font: inherit;
+}
+
+.fastlog-profile-fields {
+    margin: 16px 0;
+}
+
+.fastlog-profile-fields label {
+    display: grid;
+    gap: 6px;
+}
+
+.fastlog-profile-fields input,
+.fastlog-profile-fields select {
+    min-width: 230px;
+}
+
+.fastlog-profile-table {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.fastlog-profile-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fastlog-profile-table th,
+.fastlog-profile-table td {
+    padding: 7px;
+    border-bottom: 1px solid #e1e7ec;
+    text-align: left;
+}
+
+.fastlog-profile-table td:first-child {
+    width: 25%;
+    font-family: Consolas, monospace;
+}
+
+.fastlog-profile-table td:nth-child(2) {
+    width: 60%;
+}
+
+.fastlog-profile-table td input {
+    width: 100%;
+    min-height: 40px;
+}
+
+.fastlog-profile-table {
+    max-height: max(420px, min(85vh, 760px));
+    overflow: auto;
+}
+
+#fastlog-profile-status.error {
+    color: #a32020;
+}
+
+.fastlog-report {
+    width: min(1740px, 100%);
+    margin: 0 auto;
+}
+
+.fastlog-report .fastlog-suppressed {
+    display: none !important;
+}
+
+.fastlog-report .fastlog-suppressed > div[id],
+#DataRates > div > div {
+    width: 100% !important;
+    height: clamp(440px, 56vh, 660px) !important;
+}
+
+#POS_OFFSETS,
+#log_stats {
+    height: clamp(560px, 70vh, 800px) !important;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .fastlog-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fastlog-profile-fields label,
+    .fastlog-profile-fields input,
+    .fastlog-profile-fields select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .fastlog-report .fastlog-suppressed > div[id],
+    #DataRates > div > div {
+        height: 380px !important;
+    }
+
+    #POS_OFFSETS,
+    #log_stats {
+        height: 460px !important;
+    }
+}
+
+html.aeral-pilot-embedded *,
+html.aeral-pilot-embedded *::before,
+html.aeral-pilot-embedded *::after {
+    box-sizing: border-box;
+}
+
+html.aeral-pilot-embedded body {
+    min-width: 0;
+    padding: 18px;
+    color: #e6ebef;
+    background: #0e151c;
+    font-size: 16px;
+}
+
+html.aeral-pilot-embedded .fastlog-header,
+html.aeral-pilot-embedded .fastlog-toolbar {
+    display: none;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles,
+html.aeral-pilot-embedded .fastlog-report {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles {
+    padding: 24px;
+    border-color: #2a3845;
+    background: #151f29;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles h2 {
+    margin-top: 0;
+    color: #e6ebef;
+    font-size: clamp(26px, 2.5vw, 36px);
+}
+
+html.aeral-pilot-embedded .fastlog-profiles p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #9aa8b4;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-actions,
+html.aeral-pilot-embedded .fastlog-profile-fields {
+    gap: 14px;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-fields label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-table th,
+html.aeral-pilot-embedded .fastlog-profile-table td {
+    border-color: #2a3845;
+    color: #d8e0e6;
+    padding: 12px;
+    font-size: 14px;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-table {
+    width: 100%;
+    max-height: min(82vh, 900px);
+    min-height: 420px;
+    overflow: auto;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles button,
+html.aeral-pilot-embedded .fastlog-profiles input,
+html.aeral-pilot-embedded .fastlog-profiles select {
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #354450;
+    border-radius: 5px;
+    color: #e6ebef;
+    background: #101820;
+    font-size: 15px;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-fields input,
+html.aeral-pilot-embedded .fastlog-profile-fields select {
+    min-width: 270px;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles button {
+    background: #202b35;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles button:hover {
+    border-color: #0f6b8a;
+}
+
+html.aeral-pilot-embedded .fastlog-profiles input::placeholder {
+    color: #74828d;
+}
+
+html.aeral-pilot-embedded #fastlog-profile-status.error {
+    color: #e08b82;
+}
+
+html.aeral-pilot-embedded .fastlog-profile-table td input {
+    min-height: 50px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+}

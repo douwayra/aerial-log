@@ -1,0 +1,798 @@
+{
+    "generatedAt":  "2026-12-14",
+    "source":  "https://github.com/ArduPilot/ardupilot.git",
+    "tags":  [
+                 {
+                     "name":  "Copter-3.3-rc5",
+                     "sha":  "43a3d0cd95431a8fc7661be500e51b90c6b39dce"
+                 },
+                 {
+                     "name":  "Copter-3.3-rc7",
+                     "sha":  "7b4c149a832b7ce54d6ef4e98c31d27074be5736"
+                 },
+                 {
+                     "name":  "Copter-3.3.1",
+                     "sha":  "45445635d0c7b81c9a2f875ffb7c0ddbfbcb3cc9"
+                 },
+                 {
+                     "name":  "Copter-3.3.2",
+                     "sha":  "7f16e4d603092be0ed5d0cb4ecff0f2fbb9e403c"
+                 },
+                 {
+                     "name":  "Copter-3.4.0",
+                     "sha":  "ae78fd00a5f1cada80264370f0772cb8c582e751"
+                 },
+                 {
+                     "name":  "Copter-3.4.1",
+                     "sha":  "04c76843fcd56723c57c5d310d6c86b546489e19"
+                 },
+                 {
+                     "name":  "Copter-3.4.2",
+                     "sha":  "6076bdfc0248233e99b77b832f061f031de10632"
+                 },
+                 {
+                     "name":  "Copter-3.4.2-rc1",
+                     "sha":  "8a5d9a87d65456fb339fb786f39f36ad8e658b6a"
+                 },
+                 {
+                     "name":  "Copter-3.4.2-rc2",
+                     "sha":  "179a7f57d65c0576224d22a0436743026a4ffb7a"
+                 },
+                 {
+                     "name":  "Copter-3.4.3",
+                     "sha":  "9a3a0d4ee0b1904112648e304afc57df36ef4ef0"
+                 },
+                 {
+                     "name":  "Copter-3.4.3-rc1",
+                     "sha":  "6b923a032b429009ad985131501e5fa9c8954663"
+                 },
+                 {
+                     "name":  "Copter-3.4.4",
+                     "sha":  "8a1962817cb3c3a75f78a021937f2fd0a158b4ce"
+                 },
+                 {
+                     "name":  "Copter-3.4.5",
+                     "sha":  "83d39eaed819bdc453d452513bd194db942a275d"
+                 },
+                 {
+                     "name":  "Copter-3.4.6",
+                     "sha":  "e707341b730173483b8d100245b6406723128164"
+                 },
+                 {
+                     "name":  "Copter-3.5.0",
+                     "sha":  "633501f9724df8caf1f0749ddd3b98587baa334a"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc1",
+                     "sha":  "5f492e9e8457f93e9075a20c2fca4d5d8562f30a"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc10",
+                     "sha":  "c85c9578c2fdd50dd69fccfdc3394a7c53f1d4ae"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc11",
+                     "sha":  "3a3f6c9442992037d3e034e74f08f5afa6df3766"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc2",
+                     "sha":  "4b0c3cccb7be3232ce713f36dcbe4059f08ab36b"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc7",
+                     "sha":  "a1654fa83dc6d350e75606bbad53ac4d4366b333"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc8",
+                     "sha":  "87abccef6cc9119e94d8269f30c423c8d1523568"
+                 },
+                 {
+                     "name":  "Copter-3.5.0-rc9",
+                     "sha":  "242c8f0b5796e0afcb89c7670618d1cb7314a6a9"
+                 },
+                 {
+                     "name":  "Copter-3.5.1",
+                     "sha":  "8ab1b3eb4681cdb1f1e18786c7da3a32d934652d"
+                 },
+                 {
+                     "name":  "Copter-3.5.1-rc1",
+                     "sha":  "92f68decb946ceac5bcaa3fa40e5db186e97c591"
+                 },
+                 {
+                     "name":  "Copter-3.5.2",
+                     "sha":  "4322ffda37b6e756d4e815396b8614af4ba8642f"
+                 },
+                 {
+                     "name":  "Copter-3.5.2-rc1",
+                     "sha":  "c58403a1733b9e821f814f70cb1a91859c8b4cc0"
+                 },
+                 {
+                     "name":  "Copter-3.5.3",
+                     "sha":  "1a85c237cbd58771fd0e308760aa106d377010e6"
+                 },
+                 {
+                     "name":  "Copter-3.5.4",
+                     "sha":  "284349c33b274ef5bcd625ff89b57ff9f2993453"
+                 },
+                 {
+                     "name":  "Copter-3.5.5",
+                     "sha":  "27229c83f6975f7123ea70fe440e50ae4b1aba72"
+                 },
+                 {
+                     "name":  "Copter-3.5.6",
+                     "sha":  "a37b288dfaccf0a27a1e6ff90450c4467d8f1fca"
+                 },
+                 {
+                     "name":  "Copter-3.5.7",
+                     "sha":  "b11c6af3e1e7c460010f5076352a0635e925b134"
+                 },
+                 {
+                     "name":  "Copter-3.6.0",
+                     "sha":  "2eedcf5678e866c6296379a659d80fb6e2adbb92"
+                 },
+                 {
+                     "name":  "Copter-3.6.1",
+                     "sha":  "296132b876efca7672b9d5fa44641502d5c3cf88"
+                 },
+                 {
+                     "name":  "Copter-3.6.10",
+                     "sha":  "1c04a91efbc26540130dafed31e9b744ba552341"
+                 },
+                 {
+                     "name":  "Copter-3.6.11",
+                     "sha":  "f0d5929408599b453da2d04ff886699dbf03a5a8"
+                 },
+                 {
+                     "name":  "Copter-3.6.11-TMRS",
+                     "sha":  "8e6b1ea722c2060afcf6aef49d71a8d84a843e05"
+                 },
+                 {
+                     "name":  "Copter-3.6.12",
+                     "sha":  "cb570c06ec522567e527e45c99d8c1078d25beaf"
+                 },
+                 {
+                     "name":  "Copter-3.6.2",
+                     "sha":  "25f725362dd8c959e8963bae4232dba5d372e850"
+                 },
+                 {
+                     "name":  "Copter-3.6.3",
+                     "sha":  "63eb66fe08cb58dc50c11ca33cf4b40af15a226b"
+                 },
+                 {
+                     "name":  "Copter-3.6.4",
+                     "sha":  "6c4da9e38f6bcedd3d10d18b522c5ae9698f2453"
+                 },
+                 {
+                     "name":  "Copter-3.6.5",
+                     "sha":  "d37125bd78ff9074d6e5671563fcec8db17c53da"
+                 },
+                 {
+                     "name":  "Copter-3.6.6",
+                     "sha":  "6b88b2ba97032852d25339c106b09af96218b23e"
+                 },
+                 {
+                     "name":  "Copter-3.6.7",
+                     "sha":  "38b8af17f27c76efbb69f8e1e5f93c14f923e5c9"
+                 },
+                 {
+                     "name":  "Copter-3.6.8",
+                     "sha":  "2f409678208e52bd5a94b37189509af4a4c0ba1b"
+                 },
+                 {
+                     "name":  "Copter-3.6.9",
+                     "sha":  "632be63f053d45ab584190586d4a028abca9a2e4"
+                 },
+                 {
+                     "name":  "Copter-4.0.0",
+                     "sha":  "49693540bd555a44d30fc33366b1b8a24977e429"
+                 },
+                 {
+                     "name":  "Copter-4.0.1",
+                     "sha":  "61f191dedd42cb108e9ecd17b066252231481ba3"
+                 },
+                 {
+                     "name":  "Copter-4.0.2",
+                     "sha":  "aae944a87dd045b7bcec906ecd42ee63b542c47f"
+                 },
+                 {
+                     "name":  "Copter-4.0.3",
+                     "sha":  "ffd08628c43694c5611b9e815de99e3a459e1b44"
+                 },
+                 {
+                     "name":  "Copter-4.0.4",
+                     "sha":  "40502bd9c176abab6fcdf09424e25c7b9809e5b4"
+                 },
+                 {
+                     "name":  "Copter-4.0.4-RC2-RTK",
+                     "sha":  "1d1d699297f974437d1bb3456066edecb4735464"
+                 },
+                 {
+                     "name":  "Copter-4.0.4-TMRS",
+                     "sha":  "57e7e63a0ce61df8956eb3f4842dba1cb9306f55"
+                 },
+                 {
+                     "name":  "Copter-4.0.4-rc3-tmrs",
+                     "sha":  "6bc54f63c5426e4468a9293c42c400e45711a091"
+                 },
+                 {
+                     "name":  "Copter-4.0.5",
+                     "sha":  "3f6b43e3aa5c74ecfe11b2d48ffb540f3ce12ff3"
+                 },
+                 {
+                     "name":  "Copter-4.0.6",
+                     "sha":  "13b6478d70f58b72b124b3d7bf3132c88439ff23"
+                 },
+                 {
+                     "name":  "Copter-4.0.6-ATNH-rc1",
+                     "sha":  "780c496626730dc1408c84be4a059226c3db1f58"
+                 },
+                 {
+                     "name":  "Copter-4.0.7",
+                     "sha":  "0bb18a153c73e751e0b259f011994d47ec643a11"
+                 },
+                 {
+                     "name":  "Copter-4.0.7-TMRS",
+                     "sha":  "eaf4fabdc2f0b59a46877364df3122aae85f5164"
+                 },
+                 {
+                     "name":  "Copter-4.0.7_16KB",
+                     "sha":  "0bb18a153c73e751e0b259f011994d47ec643a11"
+                 },
+                 {
+                     "name":  "Copter-4.1.0",
+                     "sha":  "ea559a56aa2ce9ede932e22e5ea28eb1df07781c"
+                 },
+                 {
+                     "name":  "Copter-4.1.1",
+                     "sha":  "01d1aa1e92d53bf4443888ad94692bb47aaa0839"
+                 },
+                 {
+                     "name":  "Copter-4.1.2",
+                     "sha":  "03bf772aaf8deb2edc6222578339c8999454795b"
+                 },
+                 {
+                     "name":  "Copter-4.1.3",
+                     "sha":  "2fb939a1cae0a60f478963094431c3b07e6b475a"
+                 },
+                 {
+                     "name":  "Copter-4.1.4",
+                     "sha":  "6fa4bfecce3fcbc4bd9166a01dc7343bb47ec2fb"
+                 },
+                 {
+                     "name":  "Copter-4.1.5",
+                     "sha":  "1002fd6e9728466d9eeaa338505e5b50d340d315"
+                 },
+                 {
+                     "name":  "Copter-4.1.6",
+                     "sha":  "7898097b0c71b5fce361e33b5847b89a923c369d"
+                 },
+                 {
+                     "name":  "Copter-4.2.0",
+                     "sha":  "678921699cb1b2b8141f56cfcfb8333a38e041c2"
+                 },
+                 {
+                     "name":  "Copter-4.2.1",
+                     "sha":  "c8b6b67494cde54b3906c88f7238d9d5979e6e86"
+                 },
+                 {
+                     "name":  "Copter-4.2.2",
+                     "sha":  "4fcfa4b2cd2a5491edcfb34936de5cab26517cb8"
+                 },
+                 {
+                     "name":  "Copter-4.2.3",
+                     "sha":  "a480c0a74a3edc7e9905bfd9821dfa973d416077"
+                 },
+                 {
+                     "name":  "Copter-4.2.4",
+                     "sha":  "245996c8609e683ad4bb988473df288314bb2599"
+                 },
+                 {
+                     "name":  "Copter-4.3.0",
+                     "sha":  "93448b71380c417644c9082b7b23e80fb982b626"
+                 },
+                 {
+                     "name":  "Copter-4.3.1",
+                     "sha":  "22f45675693991bf0021d5e55697dc611770c27a"
+                 },
+                 {
+                     "name":  "Copter-4.3.2",
+                     "sha":  "fcef79e79ede303b19960dae9450cf9bccc02249"
+                 },
+                 {
+                     "name":  "Copter-4.3.3",
+                     "sha":  "34e8e02c48d2982d722b982e1bfac5581d4401ae"
+                 },
+                 {
+                     "name":  "Copter-4.3.4",
+                     "sha":  "43447be86613734c522a580e63dfc869faba2ceb"
+                 },
+                 {
+                     "name":  "Copter-4.3.5",
+                     "sha":  "02ff7ea394a07393c8bb67789f4e098f0369323b"
+                 },
+                 {
+                     "name":  "Copter-4.3.6",
+                     "sha":  "0c5e999c44785b0b8f53e7758856ceea614ef01b"
+                 },
+                 {
+                     "name":  "Copter-4.3.7",
+                     "sha":  "c8506ed4782f3867dc544c8dae845a976cf9b853"
+                 },
+                 {
+                     "name":  "Copter-4.3.8",
+                     "sha":  "60ebf6fbb91543912da34bb2513421477f428752"
+                 },
+                 {
+                     "name":  "Copter-4.4.0",
+                     "sha":  "502702df62572519b56971fe9fed5b2883640879"
+                 },
+                 {
+                     "name":  "Copter-4.4.1",
+                     "sha":  "e010f97906087a3a1975e1c4fcc1f88a249599ce"
+                 },
+                 {
+                     "name":  "Copter-4.4.2",
+                     "sha":  "656c12a5654edc48a4ea85a24ee2fa98891e95be"
+                 },
+                 {
+                     "name":  "Copter-4.4.3",
+                     "sha":  "b44b804bcf3f93f35b6facbe7f31efdaf2f9b44b"
+                 },
+                 {
+                     "name":  "Copter-4.4.4",
+                     "sha":  "db53a28f321dc8233ee49d3cc6b395b5835c768b"
+                 },
+                 {
+                     "name":  "Copter-4.5.0",
+                     "sha":  "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4"
+                 },
+                 {
+                     "name":  "Copter-4.5.1",
+                     "sha":  "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1"
+                 },
+                 {
+                     "name":  "Copter-4.5.2",
+                     "sha":  "291be84828041815142e31374de15ba5bcf1bba0"
+                 },
+                 {
+                     "name":  "Copter-4.5.3",
+                     "sha":  "ee14ff3822161368ec403700bf96d02b84def06c"
+                 },
+                 {
+                     "name":  "Copter-4.5.4",
+                     "sha":  "fd1bcc6182bf7527643ca1a4648c3b68ca016ce4"
+                 },
+                 {
+                     "name":  "Copter-4.5.5",
+                     "sha":  "142aece2da56146d94dcad0f6b539af6960538f6"
+                 },
+                 {
+                     "name":  "Copter-4.5.6",
+                     "sha":  "7ce11b4194f6c6b77d8e1f2bd5f14c0466d5e696"
+                 },
+                 {
+                     "name":  "Copter-4.5.7",
+                     "sha":  "2a3dc4b7bf2507120f7378a7b2fde73185e0c325"
+                 },
+                 {
+                     "name":  "Copter-4.6.0",
+                     "sha":  "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f"
+                 },
+                 {
+                     "name":  "Copter-4.6.1",
+                     "sha":  "57591cb8235973a00004459ae441865fdb5afaf7"
+                 },
+                 {
+                     "name":  "Copter-4.6.2",
+                     "sha":  "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef"
+                 },
+                 {
+                     "name":  "Copter-4.6.3",
+                     "sha":  "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538"
+                 },
+                 {
+                     "name":  "Copter-4.7.0",
+                     "sha":  "1511f27194f1dcc3728270883047bdf022b3fd53"
+                 },
+                 {
+                     "name":  "Copter-4.7.1",
+                     "sha":  "dbe792162d06cab66c3475fd5556bf7a120f119e"
+                 },
+                 {
+                     "name":  "Copter-4.7.2",
+                     "sha":  "fb773567896014da007bca58358704d4a0d8516f"
+                 },
+                 {
+                     "name":  "Copter-4.7.3",
+                     "sha":  "d9c5097c3d8333435712ffed86bca8ce00c4bb46"
+                 },
+                 {
+                     "name":  "Plane-4.1.2",
+                     "sha":  "20416b38b2dd238b27bf3e44fee839b15602099a"
+                 },
+                 {
+                     "name":  "Plane-4.1.3",
+                     "sha":  "37a1b329440d543fe56d2b99b11ca5c324b79d0f"
+                 },
+                 {
+                     "name":  "Plane-4.1.4",
+                     "sha":  "0f9844094a5703177b52f18f53ced2959a046f43"
+                 },
+                 {
+                     "name":  "Plane-4.1.5",
+                     "sha":  "9223aa905329b4812b9bcbdeb07bee80fb72d2c5"
+                 },
+                 {
+                     "name":  "Plane-4.1.6",
+                     "sha":  "eddf03675086ca71ed1c4968706fb593ec601057"
+                 },
+                 {
+                     "name":  "Plane-4.1.7",
+                     "sha":  "f9db02a376a0abc407276ee4155e5540a3bb383e"
+                 },
+                 {
+                     "name":  "Plane-4.2.0",
+                     "sha":  "44735215e5bf4dc26b55c1c3b0d361188c2927d1"
+                 },
+                 {
+                     "name":  "Plane-4.2.1",
+                     "sha":  "54a5bd007df3521f6652cf20038b719fd353119a"
+                 },
+                 {
+                     "name":  "Plane-4.2.2",
+                     "sha":  "693c9d9128d972c3fdbb5a25884f75eea578199f"
+                 },
+                 {
+                     "name":  "Plane-4.3.0",
+                     "sha":  "4f0932b7ae9b344c4d806a2893a609710f1ef4f0"
+                 },
+                 {
+                     "name":  "Plane-4.3.1",
+                     "sha":  "7d0c6e4dcf1de990641e954400ce08a9db199d6f"
+                 },
+                 {
+                     "name":  "Plane-4.3.2",
+                     "sha":  "cafc7b9119f307be9cc990468a1c58e418e112ba"
+                 },
+                 {
+                     "name":  "Plane-4.3.3",
+                     "sha":  "d808133aedc39a650a2492cd01da07a4b76b3df7"
+                 },
+                 {
+                     "name":  "Plane-4.3.4",
+                     "sha":  "f73e812f6d8313b97c7e8dd71166c8904ed6cfcf"
+                 },
+                 {
+                     "name":  "Plane-4.3.5",
+                     "sha":  "3bf6d7ace8e96017a191f7dbe25d090de1aceef0"
+                 },
+                 {
+                     "name":  "Plane-4.3.7",
+                     "sha":  "2d1a8a28bd00a4e83a9f0e98cd94780273089440"
+                 },
+                 {
+                     "name":  "Plane-4.3.8",
+                     "sha":  "68249e1d07dfb6a9c5b4d5d1e3bdbed1a88ea1a9"
+                 },
+                 {
+                     "name":  "Plane-4.4.0",
+                     "sha":  "710b94a8851d723a3293cc459b2bfa7d74e1759d"
+                 },
+                 {
+                     "name":  "Plane-4.4.1",
+                     "sha":  "4ccbfb1fada4e67efe3f6a994d5be6e0c1b91912"
+                 },
+                 {
+                     "name":  "Plane-4.4.2",
+                     "sha":  "def89ea600e9165ac9d7286758c741d03aac4020"
+                 },
+                 {
+                     "name":  "Plane-4.4.3",
+                     "sha":  "8305ba60090b333468c5d9463ae9c54f91dece15"
+                 },
+                 {
+                     "name":  "Plane-4.4.4",
+                     "sha":  "16b783822905668b160b0eb1ef5599ce0d3a0231"
+                 },
+                 {
+                     "name":  "Plane-4.5.0",
+                     "sha":  "233f344a37e177343f372bec31cb2cc5890a26ee"
+                 },
+                 {
+                     "name":  "Plane-4.5.1",
+                     "sha":  "91d4ca6315693fd5fb9fd985ed985c22e888fbad"
+                 },
+                 {
+                     "name":  "Plane-4.5.2",
+                     "sha":  "4327a381d033819b6483e7476bb332d6821ebd30"
+                 },
+                 {
+                     "name":  "Plane-4.5.3",
+                     "sha":  "6cedbcb0e5fc14a99742a50a37117ac537be4fe8"
+                 },
+                 {
+                     "name":  "Plane-4.5.4",
+                     "sha":  "e8f937aad532b19e5dfed1d55fa7c85b238bca9a"
+                 },
+                 {
+                     "name":  "Plane-4.5.5",
+                     "sha":  "d6ebfc21844e2bc0ab28c8c688b8dae94abccf5a"
+                 },
+                 {
+                     "name":  "Plane-4.5.6",
+                     "sha":  "bbf0b066e4baa04b5a746f22de642a25905cd52d"
+                 },
+                 {
+                     "name":  "Plane-4.5.7",
+                     "sha":  "0358a9c210bc6c965006f5d6029239b7033616df"
+                 },
+                 {
+                     "name":  "Plane-4.6.0",
+                     "sha":  "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f"
+                 },
+                 {
+                     "name":  "Plane-4.6.1",
+                     "sha":  "57591cb8235973a00004459ae441865fdb5afaf7"
+                 },
+                 {
+                     "name":  "Plane-4.6.2",
+                     "sha":  "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef"
+                 },
+                 {
+                     "name":  "Plane-4.6.3",
+                     "sha":  "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6"
+                 },
+                 {
+                     "name":  "Plane-4.7.0",
+                     "sha":  "1511f27194f1dcc3728270883047bdf022b3fd53"
+                 },
+                 {
+                     "name":  "Plane-4.7.1",
+                     "sha":  "dbe792162d06cab66c3475fd5556bf7a120f119e"
+                 },
+                 {
+                     "name":  "Plane-4.7.2",
+                     "sha":  "fb773567896014da007bca58358704d4a0d8516f"
+                 },
+                 {
+                     "name":  "Plane-4.7.3",
+                     "sha":  "d9c5097c3d8333435712ffed86bca8ce00c4bb46"
+                 },
+                 {
+                     "name":  "Rover-3.2.0",
+                     "sha":  "10ded34a0112bf18bfdf3b766e096e58fb366b45"
+                 },
+                 {
+                     "name":  "Rover-3.2.1",
+                     "sha":  "4b41d0833af9ccccf9b6a01dbff8debf3ecdec1b"
+                 },
+                 {
+                     "name":  "Rover-3.2.2",
+                     "sha":  "172f9b6a074e6b50564e32889a7395c93f579ca2"
+                 },
+                 {
+                     "name":  "Rover-3.2.3",
+                     "sha":  "261f998fe08713b40353ed6974d00e038a2db30b"
+                 },
+                 {
+                     "name":  "Rover-3.3.0",
+                     "sha":  "2e0a474a00043b6cf6d72f0edc3e1aac51e9d1e2"
+                 },
+                 {
+                     "name":  "Rover-3.4.0",
+                     "sha":  "b5e3d088f8045047688c3a59607248b65251c429"
+                 },
+                 {
+                     "name":  "Rover-3.4.1",
+                     "sha":  "8e9586878dd27ceac92d3e774027df35bae15698"
+                 },
+                 {
+                     "name":  "Rover-3.4.2",
+                     "sha":  "318a941d15c9d5e4a76b73541eac15cd0f3d50f9"
+                 },
+                 {
+                     "name":  "Rover-3.5.0",
+                     "sha":  "af36fc5ee5a262937e58f1dc850099974bf65bea"
+                 },
+                 {
+                     "name":  "Rover-3.5.1",
+                     "sha":  "71093b86366942e2793217a02b53cc442bf29148"
+                 },
+                 {
+                     "name":  "Rover-3.5.2",
+                     "sha":  "16a1b5fc413610cd7adc73cc12df5b378b0d9e93"
+                 },
+                 {
+                     "name":  "Rover-4.0.0",
+                     "sha":  "0e52bafa531940033a92d49a77160086742f8edc"
+                 },
+                 {
+                     "name":  "Rover-4.1.0",
+                     "sha":  "60a7194b8306ef39bfb6090d8b4427797711ccec"
+                 },
+                 {
+                     "name":  "Rover-4.1.1",
+                     "sha":  "7b9f15d887f232b2d9bd2ef3ea6fd1a8eb4ed826"
+                 },
+                 {
+                     "name":  "Rover-4.1.2",
+                     "sha":  "34cab60fb689120c7e4fc4b94c7745eff9460497"
+                 },
+                 {
+                     "name":  "Rover-4.1.3",
+                     "sha":  "718a80619a0218db014fccebed1cb3826dd26d69"
+                 },
+                 {
+                     "name":  "Rover-4.1.4",
+                     "sha":  "ceb1e903afc829d525cfa8f461b0e740cc601941"
+                 },
+                 {
+                     "name":  "Rover-4.1.5",
+                     "sha":  "3ef2b3f48ad485a2a964aeaa2126f2bd97fd5646"
+                 },
+                 {
+                     "name":  "Rover-4.2.0",
+                     "sha":  "ce668594cb55708e391ff64f4664bf9ebbe4e2e9"
+                 },
+                 {
+                     "name":  "Rover-4.2.1",
+                     "sha":  "fbf719b24717ec061121a5ecc316ae75f53ee394"
+                 },
+                 {
+                     "name":  "Rover-4.2.2",
+                     "sha":  "712b9bc22354b4ea3cb7a1744236a214da60a884"
+                 },
+                 {
+                     "name":  "Rover-4.2.3",
+                     "sha":  "2172cfb39ad8f0bcdcd343d74512414f7cb1f6a6"
+                 },
+                 {
+                     "name":  "Rover-4.4.0",
+                     "sha":  "9279df6191a772c098b2e4797c95ac954f258d88"
+                 },
+                 {
+                     "name":  "Rover-4.5.0",
+                     "sha":  "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4"
+                 },
+                 {
+                     "name":  "Rover-4.5.1",
+                     "sha":  "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1"
+                 },
+                 {
+                     "name":  "Rover-4.5.2",
+                     "sha":  "291be84828041815142e31374de15ba5bcf1bba0"
+                 },
+                 {
+                     "name":  "Rover-4.5.3",
+                     "sha":  "548b0b2c3260cd0cff42e2093537066431a3620b"
+                 },
+                 {
+                     "name":  "Rover-4.5.4",
+                     "sha":  "fe4831dd2ecdf9c68769c629566bf9833ec55f54"
+                 },
+                 {
+                     "name":  "Rover-4.5.5",
+                     "sha":  "9064e22695992593b12e71a2b2ad25faba2f7277"
+                 },
+                 {
+                     "name":  "Rover-4.5.6",
+                     "sha":  "c61efecb0460e3e56c8f298517b0a3f7903e9a7e"
+                 },
+                 {
+                     "name":  "Rover-4.5.7",
+                     "sha":  "52bed8d542003c4767fea21b0f5a78fe864a377f"
+                 },
+                 {
+                     "name":  "Rover-4.6.0",
+                     "sha":  "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f"
+                 },
+                 {
+                     "name":  "Rover-4.6.1",
+                     "sha":  "57591cb8235973a00004459ae441865fdb5afaf7"
+                 },
+                 {
+                     "name":  "Rover-4.6.2",
+                     "sha":  "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef"
+                 },
+                 {
+                     "name":  "Rover-4.6.3",
+                     "sha":  "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6"
+                 },
+                 {
+                     "name":  "Rover-4.7.0",
+                     "sha":  "1511f27194f1dcc3728270883047bdf022b3fd53"
+                 },
+                 {
+                     "name":  "Rover-4.7.1",
+                     "sha":  "dbe792162d06cab66c3475fd5556bf7a120f119e"
+                 },
+                 {
+                     "name":  "Rover-4.7.2",
+                     "sha":  "fb773567896014da007bca58358704d4a0d8516f"
+                 },
+                 {
+                     "name":  "Rover-4.7.3",
+                     "sha":  "d9c5097c3d8333435712ffed86bca8ce00c4bb46"
+                 },
+                 {
+                     "name":  "Sub-4.7.0",
+                     "sha":  "1511f27194f1dcc3728270883047bdf022b3fd53"
+                 },
+                 {
+                     "name":  "Sub-4.7.1",
+                     "sha":  "dbe792162d06cab66c3475fd5556bf7a120f119e"
+                 },
+                 {
+                     "name":  "Sub-4.7.2",
+                     "sha":  "fb773567896014da007bca58358704d4a0d8516f"
+                 },
+                 {
+                     "name":  "Sub-4.7.3",
+                     "sha":  "d9c5097c3d8333435712ffed86bca8ce00c4bb46"
+                 },
+                 {
+                     "name":  "Tracker-4.5.0",
+                     "sha":  "7bd5243607bc36d6e843e5285c879a7990fd48c1"
+                 },
+                 {
+                     "name":  "Tracker-4.5.1",
+                     "sha":  "58e2fb1ea75e18b6ab6f29701358101a7c89ae1c"
+                 },
+                 {
+                     "name":  "Tracker-4.5.2",
+                     "sha":  "d7321ab6d43d4b36a54a683a336c59829dad0fba"
+                 },
+                 {
+                     "name":  "Tracker-4.5.3",
+                     "sha":  "bec947e32530d5b3b3ce9a4c1c59dfacea61ca1d"
+                 },
+                 {
+                     "name":  "Tracker-4.5.4",
+                     "sha":  "f677461ad2f970e0c66a229c9008334bafedd2d8"
+                 },
+                 {
+                     "name":  "Tracker-4.5.5",
+                     "sha":  "096c637e0b3371484b34a6eedbf909c3b4e7b4b7"
+                 },
+                 {
+                     "name":  "Tracker-4.5.6",
+                     "sha":  "eade8be796f7601dd8f128c2a75585ec80bad3be"
+                 },
+                 {
+                     "name":  "Tracker-4.5.7",
+                     "sha":  "a6c06e8b1d605afacb25c82fa5069b8990a372c8"
+                 },
+                 {
+                     "name":  "Tracker-4.6.0",
+                     "sha":  "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f"
+                 },
+                 {
+                     "name":  "Tracker-4.6.1",
+                     "sha":  "57591cb8235973a00004459ae441865fdb5afaf7"
+                 },
+                 {
+                     "name":  "Tracker-4.6.2",
+                     "sha":  "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef"
+                 },
+                 {
+                     "name":  "Tracker-4.6.3",
+                     "sha":  "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6"
+                 },
+                 {
+                     "name":  "Tracker-4.7.0",
+                     "sha":  "1511f27194f1dcc3728270883047bdf022b3fd53"
+                 },
+                 {
+                     "name":  "Tracker-4.7.1",
+                     "sha":  "dbe792162d06cab66c3475fd5556bf7a120f119e"
+                 },
+                 {
+                     "name":  "Tracker-4.7.2",
+                     "sha":  "fb773567896014da007bca58358704d4a0d8516f"
+                 },
+                 {
+                     "name":  "Tracker-4.7.3",
+                     "sha":  "d9c5097c3d8333435712ffed86bca8ce00c4bb46"
+                 }
+             ]
+}
