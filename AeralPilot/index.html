@@ -32,7 +32,7 @@
             <div class="sidebar-spacer"></div>
             <section class="privacy-card" aria-label="Confidentialité">
                 <span class="privacy-indicator" aria-hidden="true"></span>
-                <div><strong>Session locale</strong><p>Les fichiers restent sur cet appareil.</p></div>
+                <div><strong>Session locale</strong><p>Le fichier reste local. À l’export PDF, seuls le résumé, les tableaux et les graphiques sont transmis au serveur.</p></div>
             </section>
             <div class="sidebar-footer"><span>AERIAL LOG</span><span>LOCAL ENGINE</span></div>
         </aside>
@@ -87,7 +87,10 @@
                                 <p id="workspace-description">Inventaire matériel, paramètres et conformité.</p>
                             </div>
                         </div>
-                        <button id="analyze-file" class="button button-secondary" type="button" disabled>Analyser le fichier</button>
+                        <div class="workspace-actions">
+                            <button id="export-report" class="button button-secondary" type="button" disabled>Exporter le rapport PDF</button>
+                            <button id="analyze-file" class="button button-secondary" type="button" disabled>Analyser le fichier</button>
+                        </div>
                     </header>
 
                     <section id="panel-hardware" class="tool-panel active" role="tabpanel" aria-labelledby="tab-hardware">

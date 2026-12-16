@@ -7,3 +7,4 @@
 - **@popperjs/core 2.11.8** — MIT; see `LICENSES/Popper-LICENSE.txt`.
 - **Tippy.js** — MIT; see `LICENSES/Tippy.js-LICENSE.txt`.
 - **React and React DOM** — MIT; see `LICENSES/React-LICENSE.txt` and `LICENSES/React-DOM-LICENSE.txt`.
+- **ReportLab** — BSD license; used by the Python PDF-generation function. See <https://www.reportlab.com/opensource/>.

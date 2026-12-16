@@ -123,7 +123,7 @@ function App() {
             <div className="sidebar-bottom">
                 <div className="local-card-icon"><Icon name="shield" /></div>
                 <strong>Vos données restent locales</strong>
-                <p>Le fichier est analysé dans votre navigateur et n’est pas envoyé sur un serveur.</p>
+                <p>Le fichier reste local. À l’export PDF, seuls le résumé, les tableaux et les graphiques sont transmis au serveur.</p>
                 <span className="local-pill"><i /> ANALYSE LOCALE</span>
             </div>
         </aside>

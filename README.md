@@ -1,10 +1,14 @@
 # Aerial Log
 
-Aerial Log brings the Hardware Report and FastLog flight-log analyzer into one browser-based workspace. Flight files are processed locally; drone reference profiles are saved in the current browser.
+Aerial Log brings the Hardware Report and FastLog flight-log analyzer into one browser-based workspace. Flight files are processed locally; drone reference profiles are saved in the current browser. When a PDF is requested, the browser sends only the displayed report summary, extracted tables, chart images, and logo to the Python endpoint; the original `.bin` file is never uploaded or stored by the API.
 
 ## Deploy on Vercel
 
-Import this repository with the project root set to `./` and the framework preset set to **Other**. The app is static and needs no build command or environment variables. `vercel.json` routes the domain root to the Aerial Log dashboard.
+Import this repository with the project root set to `./` and the framework preset set to **Other**. The frontend needs no build command. Vercel installs the Python dependency from `requirements.txt` and exposes `api/report.py` at `/api/report` for PDF generation. `vercel.json` routes the domain root to the Aerial Log dashboard.
+
+Use `vercel dev` from the project root to test the dashboard and Python function together locally; a static file server alone cannot run the PDF endpoint.
+
+Run the PDF tests from the project root with `python -m unittest discover -s tests -v`.
 
 ## Included code and licenses
 
