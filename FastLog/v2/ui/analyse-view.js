@@ -54,6 +54,9 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
   const chartSubtitle = document.getElementById("chart-subtitle")
   const chartContainer = document.getElementById("plotly-chart")
   const closeChartBtn = document.getElementById("close-chart-btn")
+  const schematicProfileTagEl = document.getElementById("schematic-profile-tag")
+  const schematicNoteEl = document.getElementById("schematic-note")
+  const schematicRolesEl = document.getElementById("schematic-roles")
 
   let busy = false
   let selectedPhaseId = null
@@ -74,6 +77,38 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
     progressBar.style.width = `${Math.max(0, Math.min(100, percent))}%`
   }
 
+  function renderDroneSchematic(profile) {
+    if (!schematicRolesEl || !profile) return
+    if (schematicProfileTagEl) {
+      schematicProfileTagEl.textContent = `${profile.name} • ${profile.frame.vtolMotors} moteurs VTOL (${profile.frame.layout})`
+    }
+    if (schematicNoteEl) {
+      schematicNoteEl.textContent = profile.frame.vtolMotors >= 8
+        ? "Canaux RCOU du profil actif (Octa coaxial : les 4 moteurs inférieurs utilisent C15–C18 sous C5–C8) :"
+        : "Correspondance des canaux RCOU configurée dans le profil actif :"
+    }
+    schematicRolesEl.replaceChildren()
+    const channelRoles = Object.entries(profile.roles ?? {})
+      .filter(([, binding]) => binding?.kind === "channels")
+    if (channelRoles.length === 0) {
+      const empty = document.createElement("span")
+      empty.className = "muted-text"
+      empty.textContent = "Aucun rôle RCOU défini dans ce profil."
+      schematicRolesEl.append(empty)
+      return
+    }
+    for (const [roleName, binding] of channelRoles) {
+      const chip = document.createElement("div")
+      chip.className = "schematic-role-chip"
+      const label = document.createElement("span")
+      label.textContent = roleName
+      const chans = document.createElement("code")
+      chans.textContent = binding.channels.join(", ")
+      chip.append(label, chans)
+      schematicRolesEl.append(chip)
+    }
+  }
+
   function populateProfiles() {
     const profiles = state.store.listProfiles()
     profileSelect.replaceChildren()
@@ -88,6 +123,7 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
       const active = state.store.getProfile(state.activeProfileId)
       if (kpiProfileEl) kpiProfileEl.textContent = active.name
       if (kpiFrameEl) kpiFrameEl.textContent = `v${active.version} • ${active.frame.vtolMotors} moteurs (${active.frame.layout})`
+      renderDroneSchematic(active)
     }
   }
 

@@ -37,6 +37,11 @@ async function readDownloadText(download) {
 try {
   await page.goto(`${baseUrl}/FastLog/v2/`, { waitUntil: "networkidle" })
   await page.waitForFunction(() => document.getElementById("status")?.textContent?.includes("118 métriques"))
+  const schematicLoaded = await page.evaluate(() => {
+    const img = document.getElementById("drone-schematic-img")
+    return Boolean(img && img.complete && img.naturalWidth > 0)
+  })
+  if (!schematicLoaded) throw new Error("Expected drone schematic image (savior_channels.png) to load")
   console.log("1. Initial status:", await page.textContent("#status"))
 
   // Analyze with Quad first to verify PO-3 suggestion banner, then click Basculer
