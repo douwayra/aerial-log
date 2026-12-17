@@ -42,9 +42,58 @@ class ReportInputError(ValueError):
     pass
 
 
+TEXT_REPLACEMENTS = str.maketrans({
+    "\u00a0": " ",
+    "\u202f": " ",
+    "\u2007": " ",
+    "\u2212": "-",
+    "\u2192": "->",
+    "\u2190": "<-",
+    "\u21c4": "<->",
+    "\u0394": "Delta ",
+    "\u2265": ">=",
+    "\u2264": "<=",
+    "\u2260": "!=",
+    "\u2713": "OK",
+    "\u2714": "OK",
+    "\u2705": "OK",
+    "\u2715": "X",
+    "\u2716": "X",
+    "\u2717": "X",
+    "\u274c": "X",
+    "\u26a0": "!",
+    "\ufe0f": "",
+    "\u2728": "",
+})
+
+STATUS_CELL_COLORS = {
+    "ALERT": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "ERROR": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "MISMATCH": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "ÉCART": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "MISSING": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "ABSENT": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "REGRESSION": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "RÉGRESSION": (colors.HexColor("#fde8e8"), colors.HexColor("#991b1b")),
+    "WARN": (colors.HexColor("#fef3c7"), colors.HexColor("#92400e")),
+    "MODIFIÉ": (colors.HexColor("#fef3c7"), colors.HexColor("#92400e")),
+    "CHANGED": (colors.HexColor("#fef3c7"), colors.HexColor("#92400e")),
+    "AJOUTÉ (B)": (colors.HexColor("#fef3c7"), colors.HexColor("#92400e")),
+    "ABSENT (B)": (colors.HexColor("#fef3c7"), colors.HexColor("#92400e")),
+    "MISSING_PHASE": (colors.HexColor("#f1f5f9"), colors.HexColor("#475569")),
+    "PHASE ABSENTE": (colors.HexColor("#f1f5f9"), colors.HexColor("#475569")),
+    "OK": (colors.HexColor("#dcfce7"), colors.HexColor("#166534")),
+    "CONFORME": (colors.HexColor("#dcfce7"), colors.HexColor("#166534")),
+    "MATCH": (colors.HexColor("#dcfce7"), colors.HexColor("#166534")),
+    "AMÉLIORATION": (colors.HexColor("#dcfce7"), colors.HexColor("#166534")),
+    "IMPROVED": (colors.HexColor("#dcfce7"), colors.HexColor("#166534")),
+}
+
+
 def _clean_text(value: Any, field: str, max_length: int) -> str:
     if not isinstance(value, str):
         raise ReportInputError(f"Le champ {field} doit être du texte.")
+    value = value.translate(TEXT_REPLACEMENTS)
     value = "".join(char for char in value if char in "\n\t" or ord(char) >= 32)
     if len(value) > max_length:
         raise ReportInputError(f"Le champ {field} dépasse la taille autorisée.")
@@ -305,16 +354,29 @@ def _render_pdf(report: dict[str, Any]) -> bytes:
                     Paragraph(escape(value).replace("\n", "<br/>"), table_header_style)
                     for value in headers + [""] * (column_count - len(headers))
                 ])
-            table_rows.extend([
-                [
-                    Paragraph(
-                        escape(value).replace("\n", "<br/>"),
-                        table_cell_style,
-                    )
-                    for value in row + [""] * (column_count - len(row))
-                ]
-                for row in rows
-            ])
+            status_cell_styles = []
+            row_offset = 1 if headers else 0
+            for row_idx, row in enumerate(rows):
+                padded = row + [""] * (column_count - len(row))
+                cells = []
+                for col_idx, value in enumerate(padded):
+                    badge_colors = STATUS_CELL_COLORS.get(value.strip().upper())
+                    if badge_colors:
+                        bg_color, fg_color = badge_colors
+                        cell_style = ParagraphStyle(
+                            f"AerialStatus_{row_idx}_{col_idx}",
+                            parent=table_cell_style,
+                            fontName="Helvetica-Bold",
+                            textColor=fg_color,
+                        )
+                        status_cell_styles.append(
+                            ("BACKGROUND", (col_idx, row_idx + row_offset), (col_idx, row_idx + row_offset), bg_color)
+                        )
+                        cells.append(Paragraph(escape(value).replace("\n", "<br/>"), cell_style))
+                    else:
+                        cells.append(Paragraph(escape(value).replace("\n", "<br/>"), table_cell_style))
+                table_rows.append(cells)
+
             table_style = [
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#cbd6db")),
@@ -333,9 +395,41 @@ def _render_pdf(report: dict[str, Any]) -> bytes:
                 table_style.append(
                     ("ROWBACKGROUNDS", (0, 0), (-1, -1), [colors.white, PALE])
                 )
+            table_style.extend(status_cell_styles)
+
             column_widths = [document.width / column_count] * column_count
             if column_count == 2:
-                column_widths = [45 * mm, document.width - 45 * mm]
+                column_widths = [48 * mm, document.width - 48 * mm]
+            elif column_count == 3:
+                column_widths = [
+                    document.width * 0.44,
+                    document.width * 0.34,
+                    document.width * 0.22,
+                ]
+            elif column_count == 4:
+                column_widths = [
+                    document.width * 0.40,
+                    document.width * 0.22,
+                    document.width * 0.22,
+                    document.width * 0.16,
+                ]
+            elif column_count == 5:
+                column_widths = [
+                    document.width * 0.34,
+                    document.width * 0.16,
+                    document.width * 0.16,
+                    document.width * 0.20,
+                    document.width * 0.14,
+                ]
+            elif column_count == 6:
+                column_widths = [
+                    document.width * 0.16,
+                    document.width * 0.26,
+                    document.width * 0.17,
+                    document.width * 0.17,
+                    document.width * 0.12,
+                    document.width * 0.12,
+                ]
             story.append(Table(
                 table_rows,
                 colWidths=column_widths,

@@ -2,6 +2,7 @@ import { DataflashWorkerClient } from "./dist/worker/dataflash-worker-client.js"
 import { initializeAppState, referenceText, showToast } from "./ui/state.js"
 import { setupAnalyseView } from "./ui/analyse-view.js"
 import { setupCompareView } from "./ui/compare-view.js"
+import { buildFastLogPdfSections } from "./ui/report-builder.js"
 import { setupCriteriaView } from "./ui/criteria-view.js"
 import { setupProfilesView } from "./ui/profiles-view.js"
 import { setupCatalogView } from "./ui/catalog-view.js"
@@ -103,6 +104,12 @@ initializeAppState()
             Object.entries(profile.referenceParams).map(([name, ref]) => [name, referenceText(ref)])
           )
         }
+      }
+    }
+
+    window.FastLogReportProvider = {
+      buildSections() {
+        return buildFastLogPdfSections(state)
       }
     }
 

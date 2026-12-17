@@ -178,6 +178,7 @@ export function setupCompareView(state) {
 
   function resetComparisonUi() {
     lastComparison = null
+    state.lastComparison = null
     swapBtn.disabled = !(slots.A.payload || slots.B.payload)
     exportCsvBtn.disabled = true
     exportJsonBtn.disabled = true
@@ -441,6 +442,7 @@ export function setupCompareView(state) {
       exclusions: state.store.getExclusions()
     })
     lastComparison = comparison
+    state.lastComparison = comparison
 
     swapBtn.disabled = false
     exportCsvBtn.disabled = false

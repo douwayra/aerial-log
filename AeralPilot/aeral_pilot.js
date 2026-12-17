@@ -241,6 +241,14 @@
                 )
             ]
         } else {
+            const reportProvider = frame.contentWindow.FastLogReportProvider
+            const structuredSections = reportProvider && typeof reportProvider.buildSections === "function"
+                ? reportProvider.buildSections()
+                : null
+            if (Array.isArray(structuredSections) && structuredSections.length > 0) {
+                return structuredSections
+            }
+
             sections = extractReportSections(
                 doc.querySelector(".fastlog-report"),
                 "Analyse du vol",
@@ -288,7 +296,7 @@
         if (!doc) throw new Error("Le module d’analyse n’est pas encore prêt.")
         const root = toolId === "hardware"
             ? doc.getElementById("legacy-report")
-            : doc.querySelector(".fastlog-report")
+            : (doc.querySelector(".tab-panel.active") || doc.querySelector(".fastlog-report"))
         const plotly = frame.contentWindow.Plotly
         if (!root || !plotly || typeof plotly.toImage !== "function") {
             return { charts: [], omitted: 0 }
