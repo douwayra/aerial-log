@@ -124,6 +124,20 @@ try {
   await page.waitForFunction(() => document.getElementById("global-toast")?.textContent?.includes("Limite de 3"))
   console.log("8. Integrated modals & 3-profile limit verified")
 
+  // Compare Vol A vs Vol B: load A from Analyse, parse B, check Plotly + CSV export
+  await page.click('.nav-tab[data-tab="comparer"]')
+  await page.waitForSelector("#tab-comparer.active")
+  await page.waitForFunction(() => document.getElementById("compare-a-from-analyse")?.disabled === false)
+  await page.click("#compare-a-from-analyse")
+  await page.setInputFiles("#compare-b-file", binPath)
+  await page.waitForFunction(() => !document.getElementById("compare-export-csv")?.disabled, { timeout: 30000 })
+  await page.waitForSelector("#compare-chart-card:not([hidden])")
+  await page.click("#compare-swap-btn")
+  const [cmpCsvDownload] = await Promise.all([page.waitForEvent("download"), page.click("#compare-export-csv")])
+  const cmpCsv = await readDownloadText(cmpCsvDownload)
+  if (!cmpCsv.includes("type,section_or_group,id_or_param")) throw new Error("Compare CSV missing header")
+  console.log("8b. Compare Vol A vs B verified (CSV lines:", cmpCsv.split("\n").length, ")")
+
   await page.evaluate(() => localStorage.clear())
 
   // AeralPilot embedded iframe + PDF report

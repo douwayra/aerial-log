@@ -11,7 +11,7 @@ function normalizeFloat32(value, name) {
 function escapeRegExp(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function matchesExclusion(name, exclusions) {
+export function matchesParameterExclusion(name, exclusions) {
     for (const exclusion of exclusions) {
         for (const pattern of exclusion.patterns) {
             const expression = new RegExp(`^${pattern.split("*").map(escapeRegExp).join(".*")}$`, "i");
@@ -40,7 +40,7 @@ function matchesReference(actual, reference, name) {
 export function compareParameters(actual, references, exclusions = []) {
     return Object.keys(references).sort().map((name) => {
         const expected = references[name];
-        const excludedReason = matchesExclusion(name, exclusions);
+        const excludedReason = matchesParameterExclusion(name, exclusions);
         if (expected.mode === "ignore" || excludedReason) {
             return {
                 name,

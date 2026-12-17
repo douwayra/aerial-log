@@ -27,4 +27,20 @@ export {
   parseAmForAuthorization,
   renderFlightAuthorizationHtml
 } from "./batch/flight-authorization.js"
+export {
+  compareFlights,
+  serializeFlightComparisonCsv,
+  serializeFlightComparisonJson
+} from "./compare/flight-comparator.js"
+export type {
+  CompareFlightsOptions,
+  ComparisonFlightInput,
+  FlightComparisonResult,
+  FlightComparisonSummary,
+  MetricDiffRow,
+  MetricTrend,
+  ParameterDiffRow,
+  ParameterDiffStatus,
+  SectionComparisonSummary
+} from "./compare/flight-comparator.js"
 export type * from "./types.js"

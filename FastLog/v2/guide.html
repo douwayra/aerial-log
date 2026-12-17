@@ -98,6 +98,7 @@
       <nav>
         <a href="#demarrage">1. Démarrage &amp; prise en main</a>
         <a href="#ecran-analyse">2. Écran Analyse</a>
+        <a href="#ecran-comparer">2b. Comparateur Vol A vs Vol B</a>
         <a href="#ecran-criteres">3. Éditeur de critères</a>
         <a href="#ecran-profils">4. Profils &amp; paramètres</a>
         <a href="#ecran-catalogue">5. Catalogue des métriques</a>
@@ -150,6 +151,18 @@
           <li><strong>Courbe Plotly au clic</strong> : cliquez sur n’importe quelle ligne de métrique pour ouvrir le graphique temporel en bas de page. La fenêtre temporelle de la phase est surlignée en vert/cyan et les seuils <code>min</code> / <code>max</code> sont tracés en pointillés rouges.</li>
           <li><strong>Paramètres comparés (section pm)</strong> : le tableau en bas liste les paramètres du log qui diffèrent de la référence du profil (<code>MISMATCH</code> ou <code>MISSING</code>).</li>
           <li><strong>Exports</strong> : utilisez les boutons <strong><code>.am</code></strong>, <strong><code>CSV</code></strong> ou <strong><code>JSON</code></strong> en haut à droite, ou le bouton <strong>Exporter le rapport PDF</strong> de la barre Aerial Log.</li>
+        </ul>
+      </section>
+
+      <section id="ecran-comparer" class="doc-card">
+        <h2 class="sec-title">2b. Comparateur Vol A vs Vol B</h2>
+        <p>Permet de comparer deux journaux <code>.bin</code> côte à côte (par exemple <em>avant réglage PID</em> vs <em>après réglage</em>, ou <em>vol de référence</em> vs <em>dernier vol</em>).</p>
+        <ul>
+          <li><strong>Deux emplacements (Vol A et Vol B)</strong> : glissez-déposez un <code>.bin</code> dans chaque zone, cliquez sur <em>Choisir .bin A / B</em>, ou cliquez sur <strong>Depuis Analyse</strong> pour reprendre instantanément le journal déjà ouvert dans l’onglet Analyse sans le relire.</li>
+          <li><strong>Bandeau KPI &amp; graphique comparatif</strong> : compare les durées, le score santé (<code>% OK</code>), les alertes (<code>ALERT</code> / <code>WARN</code>), le bilan régressions vs améliorations et un graphique Plotly regroupé par section.</li>
+          <li><strong>Tableau différentiel des métriques (B − A)</strong> : affiche les valeurs de A et B, le delta absolu et en pourcentage, ainsi que l’évolution (<code>RÉGRESSION</code>, <code>AMÉLIORATION</code>, <code>MODIFIÉ</code>, <code>IDENTIQUE</code>). Filtrez par section, tendance ou mot-clé.</li>
+          <li><strong>Différentiel des paramètres PARM</strong> : compare automatiquement tous les paramètres embarqués des deux vols (modifiés, ajoutés dans B, absents de B) avec option pour masquer les compteurs runtime exclus (<code>STAT_*</code>, etc.).</li>
+          <li><strong>Actions rapides</strong> : inversez A et B avec <em>⇄ Inverser A / B</em> et exportez le comparatif complet en <strong>CSV</strong> ou <strong>JSON</strong>.</li>
         </ul>
       </section>
 

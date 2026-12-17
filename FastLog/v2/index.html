@@ -24,6 +24,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"></path><path d="M3 20h18"></path></svg>
           <span>Analyse</span>
         </button>
+        <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="comparer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4M12 3v18"></path></svg>
+          <span>Comparer</span>
+        </button>
         <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="criteres">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path><circle cx="9" cy="7" r="2"></circle><circle cx="15" cy="12" r="2"></circle></svg>
           <span>Critères</span>
@@ -179,6 +183,156 @@
         </div>
         <div id="plotly-chart" class="plotly-container"></div>
       </div>
+    </section>
+
+    <!-- ÉCRAN 1B : COMPARATEUR VOL A VS VOL B -->
+    <section id="tab-comparer" class="tab-panel" role="tabpanel" hidden>
+      <div class="card toolbar-card">
+        <div class="compare-slots-grid">
+          <div id="compare-slot-a" class="compare-slot" tabindex="0">
+            <div class="compare-slot-head">
+              <span class="compare-badge">VOL A • RÉFÉRENCE</span>
+              <button id="compare-a-from-analyse" class="btn btn-ghost btn-sm" type="button" disabled title="Reprendre le journal déjà analysé dans l’onglet Analyse">Depuis Analyse</button>
+            </div>
+            <div class="toolbar-group" style="margin-top: 8px;">
+              <input id="compare-a-file" type="file" accept=".bin" hidden>
+              <button id="compare-a-choose" class="btn btn-primary btn-sm" type="button">Choisir .bin A</button>
+              <select id="compare-a-profile" aria-label="Profil du Vol A"></select>
+            </div>
+            <p id="compare-a-status" class="status-line" style="margin-top: 8px;">Aucun journal A sélectionné (glisser-déposer un .bin ici).</p>
+          </div>
+
+          <div id="compare-slot-b" class="compare-slot" tabindex="0">
+            <div class="compare-slot-head">
+              <span class="compare-badge compare-badge-b">VOL B • COMPARÉ</span>
+              <button id="compare-b-from-analyse" class="btn btn-ghost btn-sm" type="button" disabled title="Reprendre le journal déjà analysé dans l’onglet Analyse">Depuis Analyse</button>
+            </div>
+            <div class="toolbar-group" style="margin-top: 8px;">
+              <input id="compare-b-file" type="file" accept=".bin" hidden>
+              <button id="compare-b-choose" class="btn btn-primary btn-sm" type="button">Choisir .bin B</button>
+              <select id="compare-b-profile" aria-label="Profil du Vol B"></select>
+            </div>
+            <p id="compare-b-status" class="status-line" style="margin-top: 8px;">Aucun journal B sélectionné (glisser-déposer un .bin ici).</p>
+          </div>
+        </div>
+
+        <div class="toolbar-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+          <p id="compare-global-status" class="status-line">Chargez deux journaux .bin (ou reprenez celui de l’onglet Analyse) pour afficher les écarts Vol A vs Vol B.</p>
+          <div class="toolbar-group">
+            <button id="compare-swap-btn" class="btn btn-secondary btn-sm" type="button" disabled>⇄ Inverser A / B</button>
+            <button id="compare-export-csv" class="btn btn-secondary btn-sm" type="button" disabled>CSV</button>
+            <button id="compare-export-json" class="btn btn-secondary btn-sm" type="button" disabled>JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="compare-kpi-strip" class="kpi-strip" aria-label="Synthèse comparative Vol A vs Vol B">
+        <div class="kpi-card">
+          <span class="kpi-label">Durée (A vs B)</span>
+          <strong id="compare-kpi-duration" class="kpi-value">—</strong>
+          <small id="compare-kpi-duration-sub" class="kpi-sub">En attente</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Score santé (A → B)</span>
+          <strong id="compare-kpi-score" class="kpi-value">—</strong>
+          <small id="compare-kpi-score-sub" class="kpi-sub">—</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Alertes / Warn</span>
+          <strong id="compare-kpi-alerts" class="kpi-value">—</strong>
+          <small id="compare-kpi-alerts-sub" class="kpi-sub">—</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Tendances métriques</span>
+          <strong id="compare-kpi-trends" class="kpi-value">—</strong>
+          <small id="compare-kpi-trends-sub" class="kpi-sub">—</small>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Paramètres PARM</span>
+          <strong id="compare-kpi-params" class="kpi-value">—</strong>
+          <small id="compare-kpi-params-sub" class="kpi-sub">—</small>
+        </div>
+      </div>
+
+      <div id="compare-chart-card" class="card" hidden>
+        <div class="drawer-header">
+          <div>
+            <strong>Synthèse visuelle par section (Vol A vs Vol B)</strong>
+            <small class="muted-text">Régressions, améliorations et alertes par phase</small>
+          </div>
+        </div>
+        <div id="compare-plotly-chart" class="plotly-container compare-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar-row">
+          <div>
+            <h3>Comparatif des métriques (B − A)</h3>
+            <p class="muted-text">Compare chaque métrique évaluée entre le Vol A et le Vol B.</p>
+          </div>
+          <div class="toolbar-group">
+            <select id="compare-section-filter" aria-label="Filtrer par section">
+              <option value="">Toutes les sections</option>
+            </select>
+            <select id="compare-trend-filter" aria-label="Filtrer par tendance">
+              <option value="all">Toutes les métriques</option>
+              <option value="diff" selected>Différences / évolutions uniquement</option>
+              <option value="regressions">Régressions &amp; alertes uniquement</option>
+              <option value="improved">Améliorations uniquement</option>
+            </select>
+            <input id="compare-search" class="search-input" type="search" placeholder="Rechercher métrique ou section…">
+          </div>
+        </div>
+        <div class="table-wrap table-scroll-lg" style="margin-top: 10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Métrique</th>
+                <th>Vol A</th>
+                <th>Vol B</th>
+                <th>Delta (B − A)</th>
+                <th>Évolution</th>
+              </tr>
+            </thead>
+            <tbody id="compare-metric-rows">
+              <tr><td colspan="6" class="empty-state">Sélectionnez les deux journaux .bin pour comparer les métriques.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details id="compare-param-panel" class="card parameter-details" open>
+        <summary>Différentiel des paramètres ArduPilot (PARM Vol A vs Vol B)</summary>
+        <div class="filter-bar-inline">
+          <label class="checkbox-label">
+            <input id="compare-param-only-diff" type="checkbox" checked>
+            <span>Afficher uniquement les paramètres modifiés</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="compare-param-ignore-excluded" type="checkbox" checked>
+            <span>Masquer paramètres exclus (STAT_*, …)</span>
+          </label>
+          <input id="compare-param-search" class="search-input" type="search" placeholder="Filtrer un paramètre (ex: Q_A_RAT_P)…">
+          <span id="compare-param-summary" class="muted-text"></span>
+        </div>
+        <div class="table-wrap table-scroll-lg" style="margin-top: 10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Paramètre</th>
+                <th>Vol A</th>
+                <th>Vol B</th>
+                <th>Delta (B − A)</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="compare-param-rows">
+              <tr><td colspan="5" class="empty-state">Sélectionnez les deux journaux .bin pour comparer leurs paramètres.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <!-- ÉCRAN 2 : ÉDITEUR DE CRITÈRES (§10.2) -->

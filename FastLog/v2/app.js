@@ -1,12 +1,14 @@
 import { DataflashWorkerClient } from "./dist/worker/dataflash-worker-client.js"
 import { initializeAppState, referenceText, showToast } from "./ui/state.js"
 import { setupAnalyseView } from "./ui/analyse-view.js"
+import { setupCompareView } from "./ui/compare-view.js"
 import { setupCriteriaView } from "./ui/criteria-view.js"
 import { setupProfilesView } from "./ui/profiles-view.js"
 import { setupCatalogView } from "./ui/catalog-view.js"
 import { setupBatchView } from "./ui/batch-view.js"
 
 const workerClient = new DataflashWorkerClient()
+let compareViewController = null
 const THEME_KEY = "fastlog.v2.theme"
 
 function notifyParent(type, details) {
@@ -82,7 +84,10 @@ function setupNavigation() {
   }
 }
 
-window.addEventListener("pagehide", () => workerClient.dispose(), { once: true })
+window.addEventListener("pagehide", () => {
+  workerClient.dispose()
+  compareViewController?.dispose()
+}, { once: true })
 
 setupShellChrome()
 setupNavigation()
@@ -102,6 +107,7 @@ initializeAppState()
     }
 
     const analyse = setupAnalyseView(state, workerClient, notifyParent)
+    compareViewController = setupCompareView(state)
     setupCriteriaView(state)
     setupProfilesView(state, workerClient)
     setupCatalogView(state)

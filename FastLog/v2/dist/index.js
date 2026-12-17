@@ -16,4 +16,5 @@ export { validateSectionsConfiguration } from "./config/validate-sections.js";
 export { ConfigStore, formatCriterionThreshold, toMetricCatalog } from "./config/config-store.js";
 export { processBatchEntries } from "./batch/batch-processor.js";
 export { buildFlightAuthorizationReport, parseAmForAuthorization, renderFlightAuthorizationHtml } from "./batch/flight-authorization.js";
+export { compareFlights, serializeFlightComparisonCsv, serializeFlightComparisonJson } from "./compare/flight-comparator.js";
 //# sourceMappingURL=index.js.map

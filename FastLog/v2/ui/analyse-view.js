@@ -501,6 +501,7 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
       state.lastAnalysisProfileId = profile.id
       setProgress(100)
       renderResults()
+      state.notify()
       setStatus(`Analyse terminée avec le profil "${profile.name}".`)
       notifyParent("AERAL_PILOT_FILE_ACCEPTED", { name: state.lastParsedLog.fileName })
     } catch (error) {

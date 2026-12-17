@@ -19,7 +19,10 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-function matchesExclusion(name: string, exclusions: ParameterExclusion[]): string | null {
+export function matchesParameterExclusion(
+  name: string,
+  exclusions: ParameterExclusion[]
+): string | null {
   for (const exclusion of exclusions) {
     for (const pattern of exclusion.patterns) {
       const expression = new RegExp(
@@ -58,7 +61,7 @@ export function compareParameters(
 ): ParameterComparison[] {
   return Object.keys(references).sort().map((name) => {
     const expected = references[name]!
-    const excludedReason = matchesExclusion(name, exclusions)
+    const excludedReason = matchesParameterExclusion(name, exclusions)
     if (expected.mode === "ignore" || excludedReason) {
       return {
         name,
