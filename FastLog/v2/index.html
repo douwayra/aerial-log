@@ -161,6 +161,11 @@
           <input id="filter-alert-only" type="checkbox">
           <span>Afficher seulement les ALERT / WARN</span>
         </label>
+        <div id="alert-nav-group" class="alert-nav-group" hidden>
+          <button id="alert-prev-btn" class="btn btn-secondary btn-sm" type="button" title="Alerte précédente (Alt+← ou [)">← Précédente</button>
+          <span id="alert-nav-counter" class="alert-nav-counter">0 / 0</span>
+          <button id="alert-next-btn" class="btn btn-secondary btn-sm" type="button" title="Alerte suivante (Alt+→ ou ])">Suivante →</button>
+        </div>
         <span id="active-phase-filter" class="phase-filter-pill" hidden></span>
         <input id="analyse-search" class="search-input" type="search" placeholder="Rechercher une métrique, amKey ou section…">
       </div>
@@ -195,8 +200,20 @@
             <strong id="chart-title">Courbe de la métrique</strong>
             <small id="chart-subtitle" class="muted-text"></small>
           </div>
-          <button id="close-chart-btn" class="btn btn-secondary btn-sm" type="button">Fermer</button>
+          <div class="toolbar-group">
+            <label class="checkbox-label" title="Superposer plusieurs métriques au clic (ou Ctrl+Clic)">
+              <input id="chart-overlay-toggle" type="checkbox">
+              <span>Superposer au clic</span>
+            </label>
+            <label class="checkbox-label" title="Afficher les phases du vol en arrière-plan">
+              <input id="chart-phases-toggle" type="checkbox" checked>
+              <span>Bandes de phases</span>
+            </label>
+            <button id="chart-clear-btn" class="btn btn-ghost btn-sm" type="button" hidden>Vider (1)</button>
+            <button id="close-chart-btn" class="btn btn-secondary btn-sm" type="button">Fermer</button>
+          </div>
         </div>
+        <div id="chart-series-pills" class="chart-series-pills" hidden></div>
         <div id="plotly-chart" class="plotly-container"></div>
       </div>
     </section>

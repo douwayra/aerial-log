@@ -66,7 +66,14 @@ try {
     await page.textContent("#kpi-markers")
   )
 
-  // Interactive timeline phase click filter
+  // Interactive timeline phase click filter + rapid alert navigation
+  await page.waitForSelector("#alert-nav-group:not([hidden])")
+  await page.click("#alert-next-btn")
+  await page.waitForFunction(() =>
+    document.getElementById("alert-nav-counter")?.textContent?.startsWith("1 /") &&
+    document.querySelectorAll("#section-cards tr.alert-row-focused").length === 1
+  )
+  await page.click("#alert-prev-btn")
   await page.locator("#timeline-frise .frise-seg").first().click()
   await page.waitForSelector("#active-phase-filter:not([hidden])")
   const filteredCards = await page.locator("#section-cards .section-card").count()
@@ -85,15 +92,20 @@ try {
   const csvText = await readDownloadText(csvDownload)
   console.log("5. Exports verified (.am lines:", amText.split("\n").length, ", .csv lines:", csvText.split("\n").length, ")")
 
-  // Click metric row and verify Plotly renders in dark theme + survives theme toggle
+  // Click metric row and verify Plotly renders, supports multi-curve overlay + phase bands + theme toggle
   await page.locator("#section-cards .metric-row-clickable").first().click()
   await page.waitForSelector("#chart-drawer:not([hidden])", { timeout: 10000 })
   await page.waitForSelector("#plotly-chart.js-plotly-plot, #plotly-chart .js-plotly-plot", { timeout: 10000 })
+  await page.check("#chart-overlay-toggle")
+  await page.locator("#section-cards .metric-row-clickable").nth(1).click()
+  await page.waitForFunction(() => document.querySelectorAll("#chart-series-pills .chart-series-pill").length === 2)
+  await page.click("#chart-clear-btn")
+  await page.uncheck("#chart-overlay-toggle")
   await page.click("#theme-toggle-btn")
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light")
   await page.click("#theme-toggle-btn")
   await page.waitForFunction(() => document.documentElement.dataset.theme === "dark")
-  console.log("6. Plotly & theme toggle verified")
+  console.log("6. Plotly multi-curve, phase bands & theme toggle verified")
 
   // Criteria Editor: verify live validation & save v+1
   await page.click('.nav-tab[data-tab="criteres"]')

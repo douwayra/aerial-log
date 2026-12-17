@@ -34,6 +34,10 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
   const timelineFrise = document.getElementById("timeline-frise")
   const markersPills = document.getElementById("markers-pills")
   const filterAlertOnly = document.getElementById("filter-alert-only")
+  const alertNavGroup = document.getElementById("alert-nav-group")
+  const alertPrevBtn = document.getElementById("alert-prev-btn")
+  const alertNextBtn = document.getElementById("alert-next-btn")
+  const alertNavCounter = document.getElementById("alert-nav-counter")
   const activePhaseFilterEl = document.getElementById("active-phase-filter")
   const searchInput = document.getElementById("analyse-search")
   const sectionCardsEl = document.getElementById("section-cards")
@@ -54,13 +58,20 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
   const chartSubtitle = document.getElementById("chart-subtitle")
   const chartContainer = document.getElementById("plotly-chart")
   const closeChartBtn = document.getElementById("close-chart-btn")
+  const chartOverlayToggle = document.getElementById("chart-overlay-toggle")
+  const chartPhasesToggle = document.getElementById("chart-phases-toggle")
+  const chartClearBtn = document.getElementById("chart-clear-btn")
+  const chartSeriesPills = document.getElementById("chart-series-pills")
   const schematicProfileTagEl = document.getElementById("schematic-profile-tag")
   const schematicNoteEl = document.getElementById("schematic-note")
   const schematicRolesEl = document.getElementById("schematic-roles")
 
+  const MAX_OVERLAY_METRICS = 4
   let busy = false
   let selectedPhaseId = null
-  let lastChartArgs = null
+  let pinnedSeries = []
+  let alertRows = []
+  let activeAlertCursor = -1
 
   function setStatus(message, isError = false) {
     statusEl.textContent = message
@@ -255,6 +266,8 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
     const orderedSections = [...sections.sections].sort((a, b) => a.order - b.order)
 
     sectionCardsEl.replaceChildren()
+    alertRows = []
+    activeAlertCursor = -1
     let visibleCards = 0
 
     for (const secDef of orderedSections) {
@@ -345,7 +358,14 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
         stateTd.append(badge)
 
         tr.append(nameTd, valTd, threshTd, stateTd)
-        tr.addEventListener("click", () => openMetricChart(evaluation, metric, criterion, window))
+        if (evaluation.status === "ALERT" || evaluation.status === "WARN" || evaluation.status === "ERROR") {
+          alertRows.push(tr)
+        }
+        tr.addEventListener("click", (event) =>
+          openMetricChart(evaluation, metric, criterion, window, {
+            overlay: event.ctrlKey || event.shiftKey
+          })
+        )
         tbody.append(tr)
       }
 
@@ -362,6 +382,7 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
       sectionCardsEl.append(empty)
     }
 
+    updateAlertNavUi()
     renderParameters(result)
     exportAmBtn.disabled = false
     exportCsvBtn.disabled = false
@@ -413,17 +434,235 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
     }
   }
 
-  async function openMetricChart(evaluation, metric, criterion, window) {
+  function renderSeriesPills(palette) {
+    if (!chartSeriesPills || !chartClearBtn) return
+    chartSeriesPills.replaceChildren()
+    if (pinnedSeries.length <= 1) {
+      chartSeriesPills.hidden = true
+      chartClearBtn.hidden = true
+      return
+    }
+    chartSeriesPills.hidden = false
+    chartClearBtn.hidden = false
+    chartClearBtn.textContent = `Vider (${pinnedSeries.length})`
+    pinnedSeries.forEach((entry, index) => {
+      const pill = document.createElement("span")
+      pill.className = "chart-series-pill"
+      pill.style.borderColor = palette[index % palette.length]
+      const label = document.createElement("span")
+      label.textContent = `${entry.evaluation.section} • ${entry.metric?.label ?? entry.evaluation.metric}`
+      const removeBtn = document.createElement("button")
+      removeBtn.type = "button"
+      removeBtn.title = "Retirer du graphique"
+      removeBtn.textContent = "×"
+      removeBtn.addEventListener("click", () => {
+        pinnedSeries = pinnedSeries.filter((item) => item.key !== entry.key)
+        if (pinnedSeries.length === 0) {
+          chartDrawer.hidden = true
+          return
+        }
+        void renderPinnedChart(false)
+      })
+      pill.append(label, removeBtn)
+      chartSeriesPills.append(pill)
+    })
+  }
+
+  async function renderPinnedChart(shouldScroll = true) {
+    const plotly = globalThis.Plotly
+    if (!plotly || pinnedSeries.length === 0) return
+
+    const primary = pinnedSeries[0]
+    chartDrawer.hidden = false
+    if (pinnedSeries.length === 1) {
+      chartTitle.textContent = `${primary.evaluation.section} • ${primary.metric?.label ?? primary.evaluation.metric}`
+      chartSubtitle.textContent =
+        `Valeur : ${primary.evaluation.value === null ? "n/a" : formatNumber(primary.evaluation.value, primary.metric?.decimals ?? 2)} ${primary.metric?.unit ?? ""} (${primary.evaluation.status}) — Ctrl+Clic pour superposer`
+    } else {
+      chartTitle.textContent = `Superposition multi-courbes (${pinnedSeries.length} métriques)`
+      chartSubtitle.textContent = pinnedSeries
+        .map((s) => `${s.metric?.label ?? s.evaluation.metric}${s.metric?.unit ? ` (${s.metric.unit})` : ""}`)
+        .join("  +  ")
+    }
+    chartContainer.innerHTML = ""
+
+    const isDark = document.documentElement.dataset.theme !== "light"
+    const palette = isDark
+      ? ["#38d0c4", "#5aa9ff", "#f7c35c", "#ff8b92", "#9f8cff", "#59d9a4", "#ff9e64", "#7bdff2"]
+      : ["#147d78", "#1f5f99", "#c58417", "#b22f39", "#6a4c93", "#1d8f58", "#d96b27", "#2b8cbe"]
+
+    renderSeriesPills(palette)
+
+    const primaryUnit = primary.metric?.unit || ""
+    const secondaryUnits = []
+    let colorCursor = 0
+    const data = []
+
+    for (const entry of pinnedSeries) {
+      const unit = entry.metric?.unit || ""
+      const useSecondaryAxis = pinnedSeries.length > 1 && unit !== primaryUnit
+      if (useSecondaryAxis && unit && !secondaryUnits.includes(unit)) {
+        secondaryUnits.push(unit)
+      }
+      const entryLabel = entry.metric?.label ?? entry.evaluation.metric
+      for (const trace of entry.traces) {
+        const color = palette[colorCursor % palette.length]
+        colorCursor += 1
+        data.push({
+          type: "scatter",
+          mode: "lines",
+          name: pinnedSeries.length > 1 ? `${entryLabel} (${trace.label})` : trace.label,
+          yaxis: useSecondaryAxis ? "y2" : "y",
+          line: { color, width: 1.8 },
+          x: trace.samples.map((s) => s.time),
+          y: trace.samples.map((s) => s.value)
+        })
+      }
+    }
+
+    if (data.length === 0) {
+      chartContainer.innerHTML = `<p class="empty-state">Aucune série temporelle brute exploitable pour cette métrique.</p>`
+      if (shouldScroll) chartDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" })
+      return
+    }
+
+    const shapes = []
+    const annotations = []
+    const focusedSections = new Set(pinnedSeries.map((s) => s.evaluation.section))
+
+    if (chartPhasesToggle?.checked && state.lastAnalysis?.phases?.sections) {
+      const sectionById = new Map(state.store.getSections().sections.map((s) => [s.id, s]))
+      const phasePalette = [
+        "rgba(56, 208, 196, 0.10)",
+        "rgba(90, 169, 255, 0.10)",
+        "rgba(247, 195, 92, 0.10)",
+        "rgba(159, 140, 255, 0.10)",
+        "rgba(89, 217, 164, 0.10)",
+        "rgba(255, 139, 146, 0.10)"
+      ]
+      const activeWindows = state.lastAnalysis.phases.sections.filter(
+        (w) => w.status === "ACTIVE" && w.start !== null && w.end !== null && w.end > w.start
+      )
+      activeWindows.forEach((win, idx) => {
+        const isFocused = focusedSections.has(win.section)
+        const secDef = sectionById.get(win.section)
+        shapes.push({
+          type: "rect",
+          xref: "x",
+          yref: "paper",
+          x0: win.start,
+          x1: win.end,
+          y0: 0,
+          y1: 1,
+          fillcolor: isFocused
+            ? (isDark ? "rgba(24, 164, 156, 0.20)" : "rgba(20, 125, 120, 0.15)")
+            : phasePalette[idx % phasePalette.length],
+          line: {
+            width: isFocused ? 1.2 : 0.5,
+            color: isFocused
+              ? (isDark ? "rgba(56, 208, 196, 0.7)" : "rgba(20, 125, 120, 0.55)")
+              : "rgba(148, 163, 184, 0.25)"
+          }
+        })
+        annotations.push({
+          x: (win.start + win.end) / 2,
+          y: 1.02,
+          xref: "x",
+          yref: "paper",
+          text: secDef?.id ?? win.section,
+          showarrow: false,
+          font: {
+            size: 10,
+            color: isFocused
+              ? (isDark ? "#5eead4" : "#0f766e")
+              : (isDark ? "#94a3b8" : "#64748b")
+          }
+        })
+      })
+    } else if (primary.window.start !== null && primary.window.end !== null) {
+      shapes.push({
+        type: "rect",
+        xref: "x",
+        yref: "paper",
+        x0: primary.window.start,
+        x1: primary.window.end,
+        y0: 0,
+        y1: 1,
+        fillcolor: isDark ? "rgba(24, 164, 156, 0.16)" : "rgba(20, 125, 120, 0.12)",
+        line: { width: 1, color: isDark ? "rgba(56, 208, 196, 0.65)" : "rgba(20, 125, 120, 0.5)" }
+      })
+    }
+
+    if (pinnedSeries.length === 1) {
+      if (primary.criterion?.min !== null && primary.criterion?.min !== undefined) {
+        shapes.push({
+          type: "line",
+          xref: "paper",
+          yref: "y",
+          x0: 0,
+          x1: 1,
+          y0: primary.criterion.min,
+          y1: primary.criterion.min,
+          line: { color: isDark ? "#ff8b92" : "#b22f39", width: 1.5, dash: "dash" }
+        })
+      }
+      if (primary.criterion?.max !== null && primary.criterion?.max !== undefined) {
+        shapes.push({
+          type: "line",
+          xref: "paper",
+          yref: "y",
+          x0: 0,
+          x1: 1,
+          y0: primary.criterion.max,
+          y1: primary.criterion.max,
+          line: { color: isDark ? "#ff8b92" : "#b22f39", width: 1.5, dash: "dash" }
+        })
+      }
+    }
+
+    const layout = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: isDark ? "#0e1b23" : "#fafcfd",
+      font: { color: isDark ? "#d6e2e8" : "#17212b", size: 11 },
+      margin: { t: 42, r: secondaryUnits.length > 0 ? 58 : 20, b: 44, l: 56 },
+      xaxis: {
+        title: "Temps vol (s)",
+        gridcolor: isDark ? "#203643" : "#e3eaee",
+        zerolinecolor: isDark ? "#29414d" : "#cfd9de"
+      },
+      yaxis: {
+        title: primaryUnit || primary.evaluation.metric,
+        gridcolor: isDark ? "#203643" : "#e3eaee",
+        zerolinecolor: isDark ? "#29414d" : "#cfd9de"
+      },
+      shapes,
+      annotations,
+      legend: { orientation: "h", y: 1.18 }
+    }
+
+    if (secondaryUnits.length > 0) {
+      layout.yaxis2 = {
+        title: secondaryUnits.join(" / "),
+        overlaying: "y",
+        side: "right",
+        showgrid: false,
+        zeroline: false
+      }
+    }
+
+    await plotly.newPlot(chartContainer, data, layout, { responsive: true, displaylogo: false })
+    if (shouldScroll) chartDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" })
+  }
+
+  async function openMetricChart(evaluation, metric, criterion, window, options = {}) {
     const plotly = globalThis.Plotly
     if (!plotly) {
       showToast("Plotly n'est pas disponible pour afficher la courbe.", true)
       return
     }
-    lastChartArgs = { evaluation, metric, criterion, window }
-    chartDrawer.hidden = false
-    chartTitle.textContent = `${evaluation.section} • ${metric?.label ?? evaluation.metric}`
-    chartSubtitle.textContent = `Valeur : ${evaluation.value === null ? "n/a" : formatNumber(evaluation.value, metric?.decimals ?? 2)} ${metric?.unit ?? ""} (${evaluation.status})`
-    chartContainer.innerHTML = ""
+
+    const key = `${evaluation.section}\u0000${evaluation.metric}`
+    const shouldOverlay = Boolean(options.overlay || chartOverlayToggle?.checked) && pinnedSeries.length > 0
 
     try {
       const profile = state.store.getProfile(state.activeProfileId)
@@ -435,85 +674,38 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
       })
 
       if (!seriesResult.traces.length) {
-        chartContainer.innerHTML = `<p class="empty-state">Aucune série temporelle brute exploitable pour cette métrique.</p>`
-        chartDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" })
+        if (!shouldOverlay) {
+          pinnedSeries = []
+          chartDrawer.hidden = false
+          chartTitle.textContent = `${evaluation.section} • ${metric?.label ?? evaluation.metric}`
+          chartSubtitle.textContent = ""
+          renderSeriesPills([])
+          chartContainer.innerHTML = `<p class="empty-state">Aucune série temporelle brute exploitable pour cette métrique.</p>`
+          chartDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" })
+        } else {
+          showToast(`Aucune série temporelle exploitable pour ${metric?.label ?? evaluation.metric}.`, true)
+        }
         return
       }
 
-      const isDark = document.documentElement.dataset.theme !== "light"
-      const palette = isDark
-        ? ["#38d0c4", "#5aa9ff", "#f7c35c", "#ff8b92", "#9f8cff", "#59d9a4", "#ff9e64", "#7bdff2"]
-        : ["#147d78", "#1f5f99", "#c58417", "#b22f39", "#6a4c93", "#1d8f58", "#d96b27", "#2b8cbe"]
-
-      const data = seriesResult.traces.map((trace, index) => ({
-        type: "scatter",
-        mode: "lines",
-        name: trace.label,
-        line: { color: palette[index % palette.length], width: 1.8 },
-        x: trace.samples.map((s) => s.time),
-        y: trace.samples.map((s) => s.value)
-      }))
-
-      const shapes = []
-      if (window.start !== null && window.end !== null) {
-        shapes.push({
-          type: "rect",
-          xref: "x",
-          yref: "paper",
-          x0: window.start,
-          x1: window.end,
-          y0: 0,
-          y1: 1,
-          fillcolor: isDark ? "rgba(24, 164, 156, 0.16)" : "rgba(20, 125, 120, 0.12)",
-          line: { width: 1, color: isDark ? "rgba(56, 208, 196, 0.65)" : "rgba(20, 125, 120, 0.5)" }
-        })
-      }
-      if (criterion?.min !== null && criterion?.min !== undefined) {
-        shapes.push({
-          type: "line",
-          xref: "paper",
-          yref: "y",
-          x0: 0,
-          x1: 1,
-          y0: criterion.min,
-          y1: criterion.min,
-          line: { color: isDark ? "#ff8b92" : "#b22f39", width: 1.5, dash: "dash" }
-        })
-      }
-      if (criterion?.max !== null && criterion?.max !== undefined) {
-        shapes.push({
-          type: "line",
-          xref: "paper",
-          yref: "y",
-          x0: 0,
-          x1: 1,
-          y0: criterion.max,
-          y1: criterion.max,
-          line: { color: isDark ? "#ff8b92" : "#b22f39", width: 1.5, dash: "dash" }
-        })
+      const entry = { key, evaluation, metric, criterion, window, traces: seriesResult.traces }
+      if (!shouldOverlay) {
+        pinnedSeries = [entry]
+      } else {
+        const existingIndex = pinnedSeries.findIndex((item) => item.key === key)
+        if (existingIndex >= 0) {
+          pinnedSeries[existingIndex] = entry
+        } else if (pinnedSeries.length >= MAX_OVERLAY_METRICS) {
+          showToast(`Maximum ${MAX_OVERLAY_METRICS} métriques superposées en simultané.`, true)
+          return
+        } else {
+          pinnedSeries = [...pinnedSeries, entry]
+        }
       }
 
-      await plotly.newPlot(chartContainer, data, {
-        paper_bgcolor: "rgba(0,0,0,0)",
-        plot_bgcolor: isDark ? "#0e1b23" : "#fafcfd",
-        font: { color: isDark ? "#d6e2e8" : "#17212b", size: 11 },
-        margin: { t: 32, r: 20, b: 44, l: 56 },
-        xaxis: {
-          title: "Temps vol (s)",
-          gridcolor: isDark ? "#203643" : "#e3eaee",
-          zerolinecolor: isDark ? "#29414d" : "#cfd9de"
-        },
-        yaxis: {
-          title: metric?.unit || evaluation.metric,
-          gridcolor: isDark ? "#203643" : "#e3eaee",
-          zerolinecolor: isDark ? "#29414d" : "#cfd9de"
-        },
-        shapes,
-        legend: { orientation: "h", y: 1.14 }
-      }, { responsive: true, displaylogo: false })
-
-      chartDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" })
+      await renderPinnedChart(true)
     } catch (error) {
+      chartDrawer.hidden = false
       chartContainer.innerHTML = `<p class="empty-state">Erreur graphique : ${error instanceof Error ? error.message : String(error)}</p>`
     }
   }
@@ -576,6 +768,7 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
     state.lastFileName = fileName
     fileNameEl.textContent = fileName
     chartDrawer.hidden = true
+    pinnedSeries = []
     setProgress(25)
     setStatus("Décodage du .bin dans le Web Worker…")
 
@@ -668,6 +861,32 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
     }
   })
 
+  function updateAlertNavUi() {
+    if (!alertNavGroup || !alertNavCounter) return
+    if (alertRows.length === 0) {
+      alertNavGroup.hidden = true
+      alertNavCounter.textContent = "0 / 0"
+      return
+    }
+    alertNavGroup.hidden = false
+    alertNavCounter.textContent = activeAlertCursor >= 0
+      ? `${activeAlertCursor + 1} / ${alertRows.length}`
+      : `— / ${alertRows.length} alerte${alertRows.length > 1 ? "s" : ""}`
+  }
+
+  function stepAlert(delta) {
+    if (alertRows.length === 0) return
+    for (const row of alertRows) row.classList.remove("alert-row-focused")
+    if (activeAlertCursor < 0) {
+      activeAlertCursor = delta >= 0 ? 0 : alertRows.length - 1
+    } else {
+      activeAlertCursor = (activeAlertCursor + delta + alertRows.length) % alertRows.length
+    }
+    const targetRow = alertRows[activeAlertCursor]
+    targetRow.classList.add("alert-row-focused")
+    targetRow.scrollIntoView({ behavior: "smooth", block: "center" })
+    updateAlertNavUi()
+  }
   function updateProfileSuggestion() {
     if (!suggestionBanner) return
     const parsed = state.lastParsedLog
@@ -711,6 +930,22 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
 
   reanalyzeBtn.addEventListener("click", () => runAnalysisOnly())
   filterAlertOnly.addEventListener("change", () => renderResults())
+  alertPrevBtn?.addEventListener("click", () => stepAlert(-1))
+  alertNextBtn?.addEventListener("click", () => stepAlert(1))
+  window.addEventListener("keydown", (event) => {
+    const analyseTab = document.getElementById("tab-analyse")
+    if (!analyseTab?.classList.contains("active")) return
+    if (!document.getElementById("app-modal")?.hidden || !document.getElementById("guide-modal")?.hidden) return
+    const tag = event.target?.tagName
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) return
+    if (event.key === "]" || (event.altKey && (event.key === "ArrowRight" || event.key === "ArrowDown")) || (event.key === "n" && !event.ctrlKey && !event.metaKey)) {
+      event.preventDefault()
+      stepAlert(1)
+    } else if (event.key === "[" || (event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowUp")) || (event.key === "p" && !event.ctrlKey && !event.metaKey)) {
+      event.preventDefault()
+      stepAlert(-1)
+    }
+  })
   activePhaseFilterEl?.addEventListener("click", () => {
     selectedPhaseId = null
     renderResults()
@@ -718,16 +953,21 @@ export function setupAnalyseView(state, workerClient, notifyParent) {
   searchInput.addEventListener("input", () => renderResults())
   closeChartBtn.addEventListener("click", () => {
     chartDrawer.hidden = true
-    lastChartArgs = null
+    pinnedSeries = []
+  })
+  chartClearBtn?.addEventListener("click", () => {
+    if (pinnedSeries.length <= 1) return
+    pinnedSeries = [pinnedSeries[0]]
+    void renderPinnedChart(false)
+  })
+  chartPhasesToggle?.addEventListener("change", () => {
+    if (!chartDrawer.hidden && pinnedSeries.length > 0) {
+      void renderPinnedChart(false)
+    }
   })
   window.addEventListener("fastlog:theme-change", () => {
-    if (!chartDrawer.hidden && lastChartArgs) {
-      openMetricChart(
-        lastChartArgs.evaluation,
-        lastChartArgs.metric,
-        lastChartArgs.criterion,
-        lastChartArgs.window
-      )
+    if (!chartDrawer.hidden && pinnedSeries.length > 0) {
+      void renderPinnedChart(false)
     }
   })
 

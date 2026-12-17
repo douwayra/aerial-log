@@ -628,6 +628,31 @@ select:focus, .text-input:focus, .num-input:focus, .search-input:focus, .textare
 
 .metric-row-clickable { cursor: pointer; transition: background .1s; }
 .metric-row-clickable:hover { background: var(--surface-hover); }
+.metric-row-clickable.alert-row-focused {
+  background: var(--alert-bg);
+  outline: 2px solid var(--alert-border);
+  outline-offset: -2px;
+}
+
+.alert-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-nav-group[hidden] { display: none; }
+
+.alert-nav-counter {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--alert-text);
+  font-variant-numeric: tabular-nums;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  white-space: nowrap;
+}
 .metric-val-cell { font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; white-space: nowrap; }
 
 .table-wrap { width: 100%; overflow: auto; }
@@ -658,10 +683,43 @@ th {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
-.plotly-container { width: 100%; height: 360px; }
+.chart-series-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.chart-series-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.chart-series-pill button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.chart-series-pill button:hover { color: var(--alert-text); }
+
+.plotly-container { width: 100%; height: 380px; }
 
 .section-tabs {
   display: flex;
