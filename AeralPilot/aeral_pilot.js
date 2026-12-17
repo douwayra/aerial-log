@@ -477,4 +477,12 @@
     })
 
     activateTool("hardware")
+
+    if (
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" || window.location.hostname === "localhost") &&
+        !window.fastlogDesktop?.isElectron
+    ) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {})
+    }
 })()

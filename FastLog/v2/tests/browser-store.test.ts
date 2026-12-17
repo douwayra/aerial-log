@@ -37,5 +37,21 @@ describe("BrowserConfigStore (zero-dependency UI store)", () => {
       sections: ["ff"]
     })
     expect(store.getMetrics().metrics.some((m) => m.id === "custom_vcc_avg")).toBe(true)
+
+    const packJson = store.exportWorkspacePackJson("custom_3")
+    const targetStore = new BrowserConfigStore(
+      sectionsConfiguration as SectionsConfiguration,
+      metricsConfiguration as MetricsConfiguration,
+      [quadProfile as DroneProfile, octaProfile as DroneProfile],
+      exclusions,
+      3
+    )
+
+    expect(() => targetStore.importWorkspacePackJson('{"format":"wrong"}')).toThrow(/fastlog-v2-pack/)
+    const summary = targetStore.importWorkspacePackJson(packJson, "team-pack.json")
+    expect(summary.activeProfileId).toBe("custom_3")
+    expect(summary.profileCount).toBe(3)
+    expect(targetStore.getMetrics().metrics.some((m) => m.id === "custom_vcc_avg")).toBe(true)
+    expect(targetStore.getProfile("custom_3").version).toBe(2)
   })
 })

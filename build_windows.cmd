@@ -31,6 +31,8 @@ if errorlevel 1 (
   --add-data "%ROOT%LICENSES;LICENSES" ^
   --add-data "%ROOT%compliance;compliance" ^
   --add-data "%ROOT%images;images" ^
+  --add-data "%ROOT%manifest.webmanifest;." ^
+  --add-data "%ROOT%sw.js;." ^
   --add-data "%ROOT%modules\JsDataflashParser;modules\JsDataflashParser" ^
   --add-data "%ROOT%modules\plotly.js\dist;modules\plotly.js\dist" ^
   --add-data "%ROOT%modules\build\floating-ui\dist;modules\build\floating-ui\dist" ^
@@ -60,6 +62,8 @@ if errorlevel 1 goto copy_failed
 copy /Y "%ROOT%LICENSE" "%APP_DIR%\" >nul
 if errorlevel 1 goto copy_failed
 copy /Y "%ROOT%THIRD_PARTY_NOTICES.md" "%APP_DIR%\" >nul
+if errorlevel 1 goto copy_failed
+copy /Y "%ROOT%Guide_utilisation_FastLog_v2.pdf" "%APP_DIR%\" >nul
 if errorlevel 1 goto copy_failed
 
 powershell -NoProfile -Command "Compress-Archive -Path '%APP_DIR%\*' -DestinationPath '%ROOT%dist\AerialLog-Electron-portable.zip' -CompressionLevel Optimal -Force"

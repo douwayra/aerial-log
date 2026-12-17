@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FastLog v2 | Aerial Log</title>
+  <meta name="theme-color" content="#0f6b8a">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../images/aeriallog-logo.png">
   <link rel="stylesheet" href="./app.css">
   <script src="../../modules/plotly.js/dist/plotly.min.js" defer></script>
@@ -498,6 +500,9 @@
             <input id="profile-import-file" type="file" accept=".json" hidden>
             <button id="profile-import-btn" class="btn btn-secondary btn-sm" type="button">Importer JSON</button>
             <button id="profile-export-btn" class="btn btn-secondary btn-sm" type="button">Exporter JSON</button>
+            <input id="pack-import-file" type="file" accept=".json" hidden>
+            <button id="pack-import-btn" class="btn btn-secondary btn-sm" type="button" title="Importer tout le workspace (profils, métriques, exclusions)">Importer Pack équipe</button>
+            <button id="pack-export-btn" class="btn btn-accent btn-sm" type="button" title="Exporter tout le workspace en 1 fichier JSON pour l’équipe">Pack équipe JSON</button>
             <button id="profile-reset-btn" class="btn btn-secondary btn-sm" type="button" title="Efface les modifications locales et recharge les fichiers d'origine">Réinitialiser</button>
           </div>
         </div>

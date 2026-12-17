@@ -1,0 +1,17 @@
+{
+  "name": "Aerial Log — FastLog v2 & Hardware Report",
+  "short_name": "Aerial Log",
+  "description": "Analyse locale hors ligne des journaux ArduPilot (.bin, .param) et comparateur de vols VTOL.",
+  "start_url": "/AeralPilot/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1b22",
+  "theme_color": "#0f6b8a",
+  "icons": [
+    {
+      "src": "/images/aeriallog-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

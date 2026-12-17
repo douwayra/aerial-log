@@ -139,7 +139,15 @@ try {
   await page.fill('#app-modal input[name="name"]', "Profil 4")
   await page.click("#modal-submit-btn")
   await page.waitForFunction(() => document.getElementById("global-toast")?.textContent?.includes("Limite de 3"))
-  console.log("8. Integrated modals & 3-profile limit verified")
+  const [packDownload] = await Promise.all([page.waitForEvent("download"), page.click("#pack-export-btn")])
+  const packPath = await packDownload.path()
+  const packJson = JSON.parse(fs.readFileSync(packPath, "utf8"))
+  if (packJson.format !== "fastlog-v2-pack" || packJson.profiles?.length !== 3) {
+    throw new Error("Team pack JSON invalid")
+  }
+  await page.setInputFiles("#pack-import-file", packPath)
+  await page.waitForFunction(() => document.getElementById("global-toast")?.textContent?.includes("Pack importé"))
+  console.log("8. Integrated modals, 3-profile limit & Team Pack verified")
 
   // Compare Vol A vs Vol B: load A from Analyse, parse B, check Plotly + CSV export
   await page.click('.nav-tab[data-tab="comparer"]')

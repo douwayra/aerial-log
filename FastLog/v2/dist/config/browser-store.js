@@ -317,5 +317,62 @@ export class BrowserConfigStore {
             this.isMetricAvailableForProfile(metric, profile))
             .map((metric) => clone(metric));
     }
+    exportWorkspacePackJson(activeProfileId) {
+        const resolvedActive = activeProfileId && this.profilesMap.has(activeProfileId)
+            ? activeProfileId
+            : this.listProfiles()[0]?.id ?? "";
+        return JSON.stringify({
+            format: "fastlog-v2-pack",
+            schemaVersion: 1,
+            exportedAt: new Date().toISOString(),
+            activeProfileId: resolvedActive,
+            metrics: this.getMetrics(),
+            profiles: this.listProfiles(),
+            exclusions: this.getExclusions()
+        }, null, 2);
+    }
+    importWorkspacePackJson(rawJson, fileName = "workspace-pack.json") {
+        let parsed;
+        try {
+            parsed = JSON.parse(rawJson);
+        }
+        catch {
+            throw new Error(`${fileName}: JSON invalide.`);
+        }
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error(`${fileName}: objet Pack d'équipe attendu.`);
+        }
+        const pack = parsed;
+        if (pack.format !== "fastlog-v2-pack") {
+            throw new Error(`${fileName}: format non reconnu (attendu "fastlog-v2-pack").`);
+        }
+        const metricsRaw = pack.metrics;
+        if (!metricsRaw || !Array.isArray(metricsRaw.metrics) || metricsRaw.metrics.length === 0) {
+            throw new Error(`${fileName}/metrics: liste de métriques obligatoire.`);
+        }
+        if (!Array.isArray(pack.profiles) || pack.profiles.length === 0) {
+            throw new Error(`${fileName}/profiles: au moins un profil obligatoire.`);
+        }
+        if (pack.profiles.length > this.maxProfiles) {
+            throw new Error(`${fileName}/profiles: maximum ${this.maxProfiles} profils autorisés.`);
+        }
+        const exclusions = Array.isArray(pack.exclusions)
+            ? pack.exclusions
+            : this.getExclusions();
+        // Validate atomically using a fresh store before mutating current state
+        const candidate = new BrowserConfigStore(this.sectionsConfig, metricsRaw, pack.profiles, exclusions, this.maxProfiles);
+        this.metricsConfig = candidate.getMetrics();
+        this.profilesMap = new Map(candidate.listProfiles().map((profile) => [profile.id, profile]));
+        this.exclusions = candidate.getExclusions();
+        const requestedActive = typeof pack.activeProfileId === "string" ? pack.activeProfileId : "";
+        const activeProfileId = this.profilesMap.has(requestedActive)
+            ? requestedActive
+            : this.listProfiles()[0].id;
+        return {
+            activeProfileId,
+            profileCount: this.profilesMap.size,
+            metricCount: this.metricsConfig.metrics.length
+        };
+    }
 }
 //# sourceMappingURL=browser-store.js.map

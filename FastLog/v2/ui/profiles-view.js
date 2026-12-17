@@ -23,6 +23,9 @@ export function setupProfilesView(state, workerClient) {
   const importBtn = document.getElementById("profile-import-btn")
   const importFile = document.getElementById("profile-import-file")
   const exportBtn = document.getElementById("profile-export-btn")
+  const packImportBtn = document.getElementById("pack-import-btn")
+  const packImportFile = document.getElementById("pack-import-file")
+  const packExportBtn = document.getElementById("pack-export-btn")
   const resetBtn = document.getElementById("profile-reset-btn")
 
   const identityForm = document.getElementById("profile-identity-form")
@@ -504,6 +507,33 @@ export function setupProfilesView(state, workerClient) {
       showToast(error instanceof Error ? error.message : String(error), true)
     } finally {
       importFile.value = ""
+    }
+  })
+
+  packExportBtn?.addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10)
+    downloadTextFile(
+      `fastlog_pack_equipe_${today}.json`,
+      state.store.exportWorkspacePackJson(state.activeProfileId),
+      "application/json;charset=utf-8"
+    )
+    showToast("Pack d’équipe complet exporté (profils, critères, métriques, exclusions).")
+  })
+
+  packImportBtn?.addEventListener("click", () => packImportFile?.click())
+  packImportFile?.addEventListener("change", async () => {
+    const file = packImportFile.files?.[0]
+    if (!file) return
+    try {
+      const summary = state.store.importWorkspacePackJson(await file.text(), file.name)
+      state.activeProfileId = summary.activeProfileId
+      state.persist()
+      state.notify()
+      showToast(`Pack importé : ${summary.profileCount} profil(s) et ${summary.metricCount} métriques chargés.`)
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : String(error), true)
+    } finally {
+      packImportFile.value = ""
     }
   })
 
