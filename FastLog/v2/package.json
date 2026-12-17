@@ -1,0 +1,22 @@
+{
+  "name": "fastlog-v2-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "npm run typecheck && npm run build && npm test",
+    "compare:v1": "node scripts/compare-v1-v2.mjs",
+    "migrate:legacy-thresholds": "node scripts/extract-legacy-thresholds.mjs",
+    "migrate:v1": "npm run migrate:legacy-thresholds && node scripts/migrate-v1-profile.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sensor-calibration",
+    "patterns": [
+      "INS_ACC*OFFS*",
+      "INS_ACC*SCAL*",
+      "INS_GYR*OFFS*",
+      "COMPASS_OFS*",
+      "COMPASS_DIA*",
+      "COMPASS_ODI*",
+      "COMPASS_MOT*"
+    ],
+    "reason": "Calibration propre à chaque appareil"
+  },
+  {
+    "id": "hardware-identifiers",
+    "patterns": ["*_DEV_ID*", "INS_*_ID", "COMPASS_PRIO*", "CAN_D*_UC_NODE"],
+    "reason": "Identifiant matériel propre à la carte"
+  },
+  {
+    "id": "startup-calibration",
+    "patterns": ["BARO*_GND_PRESS", "ARSPD*_OFFSET"],
+    "reason": "Valeur recalculée au démarrage"
+  },
+  {
+    "id": "counters",
+    "patterns": ["STAT_*", "STAT_BOOTCNT", "STAT_FLTTIME"],
+    "reason": "Statistique ou compteur"
+  },
+  {
+    "id": "not-relevant",
+    "patterns": ["FORMAT_VERSION", "SYSID_THISMAV"],
+    "reason": "Paramètre non pertinent pour la comparaison"
+  }
+]

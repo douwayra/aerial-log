@@ -5,13 +5,15 @@ var DataflashParser
 
 import_done[0] = import('../modules/JsDataflashParser/parser.js').then((mod) => { DataflashParser = mod.default })
 
-// This is the one package we do get from a CDN.
-// If we are offline the GitHub API will not work, so there is no need for a local copy for offline use.
-// Catch the error for the offline case, the version request will report that it failed because its offline.
+const isLocalRuntime = location.protocol === 'file:' ||
+    ['localhost', '127.0.0.1', '::1', '[::1]'].includes(location.hostname)
+
 var octokitRequest
-import_done[1] = import('https://esm.sh/@octokit/request')
-    .then((mod) => { octokitRequest = mod.request })
-    .catch(error => console.log(error))
+import_done[1] = isLocalRuntime
+    ? Promise.resolve()
+    : import('https://esm.sh/@octokit/request')
+        .then((mod) => { octokitRequest = mod.request })
+        .catch(error => console.log(error))
 
 
 let ArduPilot_GitHub_tags

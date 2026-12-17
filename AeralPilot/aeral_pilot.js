@@ -81,7 +81,7 @@
                 name: selectedFile.name,
                 mimeType: selectedFile.type,
                 bytes
-            }, window.location.origin)
+            }, window.location.origin, [bytes])
         } catch (error) {
             tool.frame.dataset.fileVersion = ""
             tool.status.textContent = "Erreur"
@@ -458,9 +458,14 @@
     window.addEventListener("message", (event) => {
         if (event.origin !== window.location.origin) return
         const tool = Object.values(tools).find((candidate) => candidate.frame.contentWindow === event.source)
-        if (!tool || event.data?.type !== "AERAL_PILOT_FILE_ACCEPTED") return
-        tool.status.textContent = "Fichier reçu"
-        setStatus(`${event.data.name} reçu par ${tool.name}.`, false)
+        if (!tool) return
+        if (event.data?.type === "AERAL_PILOT_FILE_ACCEPTED") {
+            tool.status.textContent = "Analyse terminée"
+            setStatus(`Analyse terminée pour ${event.data.name} dans ${tool.name}.`, false)
+        } else if (event.data?.type === "AERAL_PILOT_FILE_ERROR") {
+            tool.status.textContent = "Erreur"
+            setStatus(`Échec de l’analyse ${tool.name} : ${event.data.error}`, true)
+        }
     })
 
     activateTool("hardware")

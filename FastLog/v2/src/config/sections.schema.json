@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aerial-log.local/schemas/sections.schema.json",
+  "title": "FastLog sections configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["computedMarkers", "markers", "sections"],
+  "properties": {
+    "computedMarkers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "markers": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/marker" }
+    },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/section" }
+    }
+  },
+  "definitions": {
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "occurrence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "occurrence": { "enum": ["first", "last", "all"] },
+        "after": { "type": "string", "minLength": 1 },
+        "before": { "type": "string", "minLength": 1 }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["markers", "strategy"],
+      "properties": {
+        "markers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "strategy": { "enum": ["first-available", "max", "min"] },
+        "offset_s": { "type": "number" }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "order", "type", "amPrefix"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 0 },
+        "type": { "enum": ["markers", "algorithm", "params"] },
+        "amPrefix": { "type": "string" },
+        "start": { "$ref": "#/definitions/boundary" },
+        "end": { "$ref": "#/definitions/boundary" },
+        "algorithm": { "type": "string", "minLength": 1 },
+        "sourceSection": { "type": "string", "minLength": 1 },
+        "condition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["markerExists"],
+          "properties": {
+            "markerExists": { "type": "string", "minLength": 1 }
+          }
+        },
+        "flightMode": { "enum": ["transition", "vertical-only"] }
+      }
+    }
+  }
+}

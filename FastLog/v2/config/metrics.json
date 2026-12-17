@@ -1,0 +1,1857 @@
+{
+  "metrics": [
+    {
+      "id": "palier_tas",
+      "label": "palier tas",
+      "amKey": "palier_tas",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "palier_eas",
+      "label": "palier eas",
+      "amKey": "palier_eas",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "palier_gsp",
+      "label": "palier gsp",
+      "amKey": "palier_gsp",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "palier_equivalent2true",
+      "label": "palier equivalent2true",
+      "amKey": "palier_equivalent2true",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "aetr_elev_max",
+      "label": "aetr elev max",
+      "amKey": "aetr_Elev_max",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "aetr_elev_avg",
+      "label": "aetr elev avg",
+      "amKey": "aetr_Elev_avg",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "palier"
+    },
+    {
+      "id": "att_pitch_avg",
+      "label": "att pitch avg",
+      "amKey": "att_pitch_avg",
+      "sections": [
+        "pr_away",
+        "pr_ret",
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "ATT",
+        "instance": null,
+        "field": "Pitch"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "att_pitch_max",
+      "label": "att pitch max",
+      "amKey": "att_pitch_max",
+      "sections": [
+        "pr_away",
+        "pr_ret",
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "ATT",
+        "instance": null,
+        "field": "Pitch"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "bat_cruise_curr_avg",
+      "label": "bat cruise curr avg",
+      "amKey": "batt0_curr_avg",
+      "sections": [
+        "pr_away",
+        "pr_ret",
+        "cr_away",
+        "cr_ret",
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_cruise",
+        "field": "Curr"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "ctun_tho_avg",
+      "label": "ctun tho avg",
+      "amKey": "ctun_ThO_avg",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "CTUN",
+        "instance": null,
+        "field": "ThO"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "ctun_tho_max",
+      "label": "ctun tho max",
+      "amKey": "ctun_ThO_max",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "CTUN",
+        "instance": null,
+        "field": "ThO"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "att_des_h_max_d",
+      "label": "att des h max d",
+      "amKey": "att_Des-h_max_d",
+      "sections": [
+        "pr_away",
+        "pr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "bat_vtol_volt_min",
+      "label": "bat vtol volt min",
+      "amKey": "batt1_volt_min",
+      "sections": [
+        "to",
+        "la",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_vtol",
+        "field": "Volt"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "bat_vtol_curr_max",
+      "label": "bat vtol curr max",
+      "amKey": "batt1_curr_max",
+      "sections": [
+        "to",
+        "la",
+        "cr_away",
+        "cr_ret",
+        "ff",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_vtol",
+        "field": "Curr"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "bat_vtol_curr_avg",
+      "label": "bat vtol curr avg",
+      "amKey": "batt1_curr_avg",
+      "sections": [
+        "to",
+        "la",
+        "cr_away",
+        "cr_ret",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_vtol",
+        "field": "Curr"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_m1_max",
+      "label": "rcou m1 max",
+      "amKey": "rcou_C5_max",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m1",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "rcou_m1_avg",
+      "label": "rcou m1 avg",
+      "amKey": "rcou_C5_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m1",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_m2_max",
+      "label": "rcou m2 max",
+      "amKey": "rcou_C6_max",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m2",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "rcou_m2_avg",
+      "label": "rcou m2 avg",
+      "amKey": "rcou_C6_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m2",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_m3_max",
+      "label": "rcou m3 max",
+      "amKey": "rcou_C7_max",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m3",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "rcou_m3_avg",
+      "label": "rcou m3 avg",
+      "amKey": "rcou_C7_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m3",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_m4_max",
+      "label": "rcou m4 max",
+      "amKey": "rcou_C8_max",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m4",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "rcou_m4_avg",
+      "label": "rcou m4 avg",
+      "amKey": "rcou_C8_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "vtol_m4",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_vtol_back_avg",
+      "label": "rcou vtol back avg",
+      "amKey": "rcou_backC6C8_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "group",
+      "source": {
+        "role": "vtol_back",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "avg"
+    },
+    {
+      "id": "rcou_vtol_front_avg",
+      "label": "rcou vtol front avg",
+      "amKey": "rcou_frontC5C7_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "group",
+      "source": {
+        "role": "vtol_front",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "avg"
+    },
+    {
+      "id": "rcou_vtol_deseq_avg",
+      "label": "rcou vtol deseq avg",
+      "amKey": "rcou_motordeseq_avg",
+      "sections": [
+        "to",
+        "la",
+        "tr",
+        "ab",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "formula",
+      "expr": "(rcou_vtol_back_avg - rcou_vtol_front_avg) / 2"
+    },
+    {
+      "id": "qtun_crt_max",
+      "label": "qtun crt max",
+      "amKey": "qtun_CRt_max",
+      "sections": [
+        "to",
+        "la",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "CRt"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "qtun_crt_avg",
+      "label": "qtun crt avg",
+      "amKey": "qtun_CRt_avg",
+      "sections": [
+        "to",
+        "la"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "CRt"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "qtun_tho_max",
+      "label": "qtun tho max",
+      "amKey": "qtun_ThO_max",
+      "sections": [
+        "to",
+        "la"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "ThO"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "qtun_tho_avg",
+      "label": "qtun tho avg",
+      "amKey": "qtun_ThO_avg",
+      "sections": [
+        "to",
+        "la",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "ThO"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "qtun_thh_avg",
+      "label": "qtun thh avg",
+      "amKey": "qtun_ThH_est",
+      "sections": [
+        "to"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "ThH"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "qtun_crt_min",
+      "label": "qtun crt min",
+      "amKey": "qtun_CRt_min",
+      "sections": [
+        "la",
+        "vclimb",
+        "vdesc"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "QTUN",
+        "instance": null,
+        "field": "CRt"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "bat_cruise_curr_max",
+      "label": "bat cruise curr max",
+      "amKey": "batt0_curr_max",
+      "sections": [
+        "tr",
+        "ab",
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_cruise",
+        "field": "Curr"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "transition_alt",
+      "label": "transition alt",
+      "amKey": "transition_alt",
+      "sections": [
+        "tr"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "transition_alt"
+    },
+    {
+      "id": "transition_time",
+      "label": "transition time",
+      "amKey": "transition_time",
+      "sections": [
+        "tr",
+        "ab"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "transition_time"
+    },
+    {
+      "id": "arsp_pri_spd_avg",
+      "label": "arsp pri spd avg",
+      "amKey": "arsp_airspeed_avg",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "arsp_pri",
+        "field": "Airspeed"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "arsp_pri_spd_min",
+      "label": "arsp pri spd min",
+      "amKey": "arsp_airspeed_min",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "arsp_pri",
+        "field": "Airspeed"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "arsp_pri_spd_max",
+      "label": "arsp pri spd max",
+      "amKey": "arsp_airspeed_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "arsp_pri",
+        "field": "Airspeed"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "arsp_delta_phasebeginning_30s",
+      "label": "arsp delta phasebeginning 30s",
+      "amKey": "arsp_delta_phasebeginning_30s",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "arsp_delta"
+    },
+    {
+      "id": "arsp_delta_phaseending_30s",
+      "label": "arsp delta phaseending 30s",
+      "amKey": "arsp_delta_phaseending_30s",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "arsp_delta"
+    },
+    {
+      "id": "att_roll_avg",
+      "label": "att roll avg",
+      "amKey": "att_roll_avg",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "ATT",
+        "instance": null,
+        "field": "Roll"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "att_roll_absmax",
+      "label": "att roll absmax",
+      "amKey": "att_|roll|_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "ATT",
+        "instance": null,
+        "field": "Roll"
+      },
+      "stat": {
+        "kind": "absmax"
+      }
+    },
+    {
+      "id": "gps0_sats_min",
+      "label": "gps0 sats min",
+      "amKey": "gps0_sats_min",
+      "sections": [
+        "cr_away",
+        "cr_ret",
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "gps_pri",
+        "field": "NSats"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "gps1_sats_min",
+      "label": "gps1 sats min",
+      "amKey": "gps1_sats_min",
+      "sections": [
+        "cr_away",
+        "cr_ret",
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "gps_sec",
+        "field": "NSats"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "rcou_ctrl1_avg",
+      "label": "rcou ctrl1 avg",
+      "amKey": "rcou_c1_avg",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "ctrl_1",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "rcou_ctrl1_extreme",
+      "label": "rcou ctrl1 extreme",
+      "amKey": "rcou_|c1|_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "rcou_ctrl1_extreme"
+    },
+    {
+      "id": "rcou_ctrl_pair_avg",
+      "label": "rcou ctrl pair avg",
+      "amKey": "rcou_c2+c4/2_avg",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "group",
+      "source": {
+        "role": "ctrl_pair",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "avg"
+    },
+    {
+      "id": "vibe_x_max",
+      "label": "vibe x max",
+      "amKey": "vibe_X_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeX"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "vibe_y_max",
+      "label": "vibe y max",
+      "amKey": "vibe_Y_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeY"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "vibe_z_max",
+      "label": "vibe z max",
+      "amKey": "vibe_Z_max",
+      "sections": [
+        "cr_away",
+        "cr_ret"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeZ"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "bat_cruise_volt_min",
+      "label": "bat cruise volt min",
+      "amKey": "batt0_volt_min",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_cruise",
+        "field": "Volt"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "bat_cruise_currtot_max",
+      "label": "bat cruise currtot max",
+      "amKey": "batt0_currTot",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_cruise",
+        "field": "CurrTot"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "bat_vtol_currtot_max",
+      "label": "bat vtol currtot max",
+      "amKey": "batt1_currTot",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_vtol",
+        "field": "CurrTot"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "bat_cruise_consperkm",
+      "label": "bat cruise consperkm",
+      "amKey": "batt0_consperkm",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "consperkm"
+    },
+    {
+      "id": "bat_combined_consperkm",
+      "label": "bat combined consperkm",
+      "amKey": "batt0+1_consperkm",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "consperkm"
+    },
+    {
+      "id": "bat_cruise_last_volt",
+      "label": "bat cruise last volt",
+      "amKey": "batt0_last_volt",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "bat_cruise",
+        "field": "Volt"
+      },
+      "stat": {
+        "kind": "last"
+      }
+    },
+    {
+      "id": "pm_load_max",
+      "label": "pm load max",
+      "amKey": "pm_load_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "PM",
+        "instance": null,
+        "field": "Load"
+      },
+      "stat": {
+        "kind": "max"
+      },
+      "scale": 0.1,
+      "unit": "%"
+    },
+    {
+      "id": "pm_internal_errors",
+      "label": "pm internal errors",
+      "amKey": "pm_InternalErrors",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "PM",
+        "instance": null,
+        "field": "IntE"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "powr_vcc_min",
+      "label": "powr vcc min",
+      "amKey": "powr_Vcc_min",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "POWR",
+        "instance": null,
+        "field": "Vcc"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "powr_vcc_avg",
+      "label": "powr vcc avg",
+      "amKey": "powr_Vcc_avg",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "POWR",
+        "instance": null,
+        "field": "Vcc"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "powr_vservo_min",
+      "label": "powr vservo min",
+      "amKey": "powr_Vservo_min",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "POWR",
+        "instance": null,
+        "field": "VServo"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "powr_vservo_avg",
+      "label": "powr vservo avg",
+      "amKey": "powr_Vservo_avg",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "POWR",
+        "instance": null,
+        "field": "VServo"
+      },
+      "stat": {
+        "kind": "avg"
+      }
+    },
+    {
+      "id": "vibe0_vibe_x_max",
+      "label": "vibe0 vibe x max",
+      "amKey": "vibe0_VibeX_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeX"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "vibe0_vibe_y_max",
+      "label": "vibe0 vibe y max",
+      "amKey": "vibe0_VibeY_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeY"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "vibe0_vibe_z_max",
+      "label": "vibe0 vibe z max",
+      "amKey": "vibe0_VibeZ_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "VIBE",
+        "instance": 0,
+        "field": "VibeZ"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "arspd0_temp_max",
+      "label": "arspd0 temp max",
+      "amKey": "arspd0_Temp_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "role": "arsp_sec",
+        "field": "Temp"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "xkf4_sv_max",
+      "label": "xkf4 sv max",
+      "amKey": "XKF4_SV_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF4",
+        "instance": 0,
+        "field": "SV"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "xkf4_sp_max",
+      "label": "xkf4 sp max",
+      "amKey": "XKF4_SP_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF4",
+        "instance": 0,
+        "field": "SP"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "xkf4_sh_max",
+      "label": "xkf4 sh max",
+      "amKey": "XKF4_SH_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF4",
+        "instance": 0,
+        "field": "SH"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "xkf4_sm_max",
+      "label": "xkf4 sm max",
+      "amKey": "XKF4_SM_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF4",
+        "instance": 0,
+        "field": "SM"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "xkf4_svt_max",
+      "label": "xkf4 svt max",
+      "amKey": "XKF4_SVT_max",
+      "sections": [
+        "ff"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF4",
+        "instance": 0,
+        "field": "SVT"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "ffh_start",
+      "label": "ffh start",
+      "amKey": "ffh_start",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "ffh_end",
+      "label": "ffh end",
+      "amKey": "ffh_end",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rfnd_dist_min",
+      "label": "rfnd dist min",
+      "amKey": "rfnd_Dist_min",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rfnd_dist_min_2s",
+      "label": "rfnd dist min 2s",
+      "amKey": "rfnd_Dist_min_2s",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "terr_cheight_min",
+      "label": "terr cheight min",
+      "amKey": "terr_CHeight_min",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c1delta_ms",
+      "label": "rcin c1delta ms",
+      "amKey": "RCIN_C1delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c2delta_ms",
+      "label": "rcin c2delta ms",
+      "amKey": "RCIN_C2delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c4delta_ms",
+      "label": "rcin c4delta ms",
+      "amKey": "RCIN_C4delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c6delta_ms",
+      "label": "rcin c6delta ms",
+      "amKey": "RCIN_C6delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c7delta_ms",
+      "label": "rcin c7delta ms",
+      "amKey": "RCIN_C7delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c8delta_ms",
+      "label": "rcin c8delta ms",
+      "amKey": "RCIN_C8delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "rcin_c13delta_ms",
+      "label": "rcin c13delta ms",
+      "amKey": "RCIN_C13delta_ms",
+      "sections": [
+        "fh"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "ffh"
+    },
+    {
+      "id": "att_des_pitch_avg",
+      "label": "att des pitch avg",
+      "amKey": "att_Des-Pitch_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_pitch_abs_avg",
+      "label": "att des pitch abs avg",
+      "amKey": "att_Des-Pitch_abs_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_pitch_maxdelta",
+      "label": "att des pitch maxdelta",
+      "amKey": "att_Des-Pitch_maxdelta",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_roll_avg",
+      "label": "att des roll avg",
+      "amKey": "att_Des-Roll_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_roll_abs_avg",
+      "label": "att des roll abs avg",
+      "amKey": "att_Des-Roll_abs_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_roll_maxdelta",
+      "label": "att des roll maxdelta",
+      "amKey": "att_Des-Roll_maxdelta",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_h_avg",
+      "label": "att des h avg",
+      "amKey": "att_Des-h_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_h_abs_avg",
+      "label": "att des h abs avg",
+      "amKey": "att_Des-h_abs_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_h_maxdelta",
+      "label": "att des h maxdelta",
+      "amKey": "att_Des-h_maxdelta",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_sp_avg",
+      "label": "att des sp avg",
+      "amKey": "att_Des-sp_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_sp_abs_avg",
+      "label": "att des sp abs avg",
+      "amKey": "att_Des-sp_abs_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_sp_maxdelta",
+      "label": "att des sp maxdelta",
+      "amKey": "att_Des-sp_maxdelta",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_yaw_avg",
+      "label": "att des yaw avg",
+      "amKey": "att_Des-Yaw_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_yaw_abs_avg",
+      "label": "att des yaw abs avg",
+      "amKey": "att_Des-Yaw_abs_avg",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "att_des_yaw_maxdelta",
+      "label": "att des yaw maxdelta",
+      "amKey": "att_Des-Yaw_maxdelta",
+      "sections": [
+        "re"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "track_delta"
+    },
+    {
+      "id": "tecs_dh_min",
+      "label": "tecs dh min",
+      "amKey": "tecs_dh_min",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "TECS",
+        "instance": null,
+        "field": "dh"
+      },
+      "stat": {
+        "kind": "min"
+      }
+    },
+    {
+      "id": "xkf1_vd_max",
+      "label": "xkf1 vd max",
+      "amKey": "xkf1_VD_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "XKF1",
+        "instance": 0,
+        "field": "VD"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "fpar_sinktime_max",
+      "label": "fpar sinktime max",
+      "amKey": "fpar_sinktime_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "simple",
+      "source": {
+        "message": "FPAR",
+        "instance": null,
+        "field": "sink_time"
+      },
+      "stat": {
+        "kind": "max"
+      }
+    },
+    {
+      "id": "para_vtolsink_max",
+      "label": "para vtolsink max",
+      "amKey": "para_vtolsink_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_cvtol_max",
+      "label": "para cvtol max",
+      "amKey": "para_cvtol_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_altdelta_max",
+      "label": "para altdelta max",
+      "amKey": "para_altdelta_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_calt_max",
+      "label": "para calt max",
+      "amKey": "para_calt_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_xt_max",
+      "label": "para xt max",
+      "amKey": "para_xt_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_cxt_max",
+      "label": "para cxt max",
+      "amKey": "para_cxt_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_motcur_min",
+      "label": "para motcur min",
+      "amKey": "para_motcur_min",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "para_cmot_max",
+      "label": "para cmot max",
+      "amKey": "para_cmot_max",
+      "sections": [
+        "ch"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "para"
+    },
+    {
+      "id": "warnings",
+      "label": "warnings",
+      "amKey": "Warnings",
+      "sections": [
+        "pm"
+      ],
+      "decimals": 2,
+      "kind": "computed",
+      "fn": "pm_warnings"
+    },
+    {
+      "id": "lane_switch",
+      "label": "Changements de lane EKF",
+      "kind": "computed",
+      "fn": "lane_switch",
+      "unit": "",
+      "decimals": 0,
+      "sections": [
+        "ff"
+      ],
+      "description": "Nombre d'occurrences du repère lane switch durant le vol complet."
+    },
+    {
+      "id": "esc_vtol_temp_max",
+      "label": "Température max ESC VTOL",
+      "kind": "group",
+      "source": {
+        "role": "esc_vtol",
+        "field": "Temp"
+      },
+      "stat": {
+        "kind": "max"
+      },
+      "groupAgg": "max",
+      "unit": "°C",
+      "decimals": 1,
+      "sections": [
+        "to",
+        "la",
+        "ff",
+        "vclimb",
+        "vdesc"
+      ],
+      "description": "Température maximale mesurée sur les ESC DroneCAN VTOL."
+    },
+    {
+      "id": "esc_vtol_curr_max",
+      "label": "Courant max ESC VTOL",
+      "kind": "group",
+      "source": {
+        "role": "esc_vtol",
+        "field": "Curr"
+      },
+      "stat": {
+        "kind": "max"
+      },
+      "groupAgg": "max",
+      "unit": "A",
+      "decimals": 1,
+      "sections": [
+        "to",
+        "tr",
+        "la",
+        "vclimb",
+        "vdesc"
+      ],
+      "description": "Courant maximal par ESC DroneCAN VTOL."
+    },
+    {
+      "id": "esc_vtol_rpm_spread",
+      "label": "Dispersion RPM ESC VTOL",
+      "kind": "group",
+      "source": {
+        "role": "esc_vtol",
+        "field": "RPM"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "spread",
+      "unit": "RPM",
+      "decimals": 0,
+      "sections": [
+        "to",
+        "la"
+      ],
+      "description": "Écart max − min des régimes moyens entre ESC VTOL."
+    },
+    {
+      "id": "esc_vtol_err_count",
+      "label": "Erreurs max ESC VTOL",
+      "kind": "group",
+      "source": {
+        "role": "esc_vtol",
+        "field": "Err"
+      },
+      "stat": {
+        "kind": "max"
+      },
+      "groupAgg": "max",
+      "unit": "",
+      "decimals": 0,
+      "sections": [
+        "ff"
+      ],
+      "description": "Nombre maximal d'erreurs rapportées par les ESC DroneCAN VTOL."
+    },
+    {
+      "id": "rcou_vtol_upper_avg",
+      "label": "Moyenne moteurs VTOL hauts",
+      "kind": "group",
+      "source": {
+        "role": "vtol_upper",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "avg",
+      "unit": "µs",
+      "decimals": 0,
+      "sections": [
+        "to",
+        "la"
+      ],
+      "description": "Sortie PWM moyenne des moteurs VTOL supérieurs (coaxial)."
+    },
+    {
+      "id": "rcou_vtol_lower_avg",
+      "label": "Moyenne moteurs VTOL bas",
+      "kind": "group",
+      "source": {
+        "role": "vtol_lower",
+        "field": "Output"
+      },
+      "stat": {
+        "kind": "avg"
+      },
+      "groupAgg": "avg",
+      "unit": "µs",
+      "decimals": 0,
+      "sections": [
+        "to",
+        "la"
+      ],
+      "description": "Sortie PWM moyenne des moteurs VTOL inférieurs (coaxial)."
+    },
+    {
+      "id": "rcou_coax_deseq_avg",
+      "label": "Déséquilibre coaxial haut/bas",
+      "kind": "formula",
+      "expr": "(rcou_vtol_upper_avg - rcou_vtol_lower_avg) / 2",
+      "unit": "µs",
+      "decimals": 1,
+      "sections": [
+        "to",
+        "la"
+      ],
+      "description": "Demi-écart moyen entre moteurs VTOL supérieurs et inférieurs."
+    }
+  ]
+}

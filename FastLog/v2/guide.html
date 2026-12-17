@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide d’utilisation — FastLog v2 (Aerial Log)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --ink: #17212b;
+      --muted: #566873;
+      --border: #d8e2e6;
+      --accent: #147d78;
+      --accent-soft: #e7f5f4;
+      --ok: #146c4e;
+      --ok-bg: #e7f5ee;
+      --alert: #a52431;
+      --alert-bg: #fdebed;
+      --warn: #8c5c0c;
+      --warn-bg: #fff4d7;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+      padding: 24px 18px; background: #0e1b23; color: #e6eef4; border-right: 1px solid #263f4d;
+    }
+    aside h1 { font-size: 16px; margin: 0 0 4px; color: #fff; }
+    aside p { margin: 0 0 18px; font-size: 12px; color: #93a6b3; }
+    aside nav { display: flex; flex-direction: column; gap: 4px; }
+    aside a {
+      padding: 7px 10px; border-radius: 6px; color: #b9c8d2; text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    aside a:hover { background: #192d38; color: #fff; }
+    .print-btn {
+      margin-top: 20px; width: 100%; padding: 9px 12px; border: 1px solid #18a49c; border-radius: 7px;
+      background: #147d78; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 32px 60px; }
+    .hero {
+      padding: 24px 26px; margin-bottom: 22px; border-radius: 12px;
+      background: linear-gradient(135deg, #0e1b23, #13313d); color: #fff;
+    }
+    .hero .eyebrow { font-size: 11px; letter-spacing: .12em; color: #67ded4; font-weight: 700; margin-bottom: 6px; }
+    .hero h2 { margin: 0 0 8px; font-size: 24px; }
+    .hero p { margin: 0; color: #c7d7e0; font-size: 14px; }
+    section.doc-card {
+      padding: 22px 24px; margin-bottom: 18px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--card);
+    }
+    h2.sec-title { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); color: var(--accent); font-size: 18px; }
+    h3 { margin: 16px 0 8px; font-size: 15px; color: var(--ink); }
+    ul, ol { margin: 6px 0 12px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    code {
+      padding: 1px 6px; border-radius: 4px; background: #eef3f5;
+      border: 1px solid #d8e2e6; font-family: Consolas, monospace; font-size: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f2f6f8; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .ok { background: var(--ok-bg); color: var(--ok); }
+    .alert { background: var(--alert-bg); color: var(--alert); }
+    .warn { background: var(--warn-bg); color: var(--warn); }
+    .na { background: #edf1f3; color: var(--muted); }
+    .callout {
+      padding: 12px 14px; margin: 12px 0; border-left: 4px solid var(--accent);
+      background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 13px;
+    }
+    .callout.warn-box { border-left-color: #d18a14; background: var(--warn-bg); }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      main { padding: 18px 14px; }
+    }
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      aside { display: none; }
+      .layout { display: block; }
+      body { background: #fff; font-size: 12px; }
+      main { max-width: 100%; padding: 0; }
+      .hero { margin-bottom: 14px; padding: 18px 20px; }
+      section.doc-card { break-inside: avoid; border-color: #d0dce0; padding: 14px 16px; margin-bottom: 12px; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h1>Aerial Log — FastLog v2</h1>
+      <p>Guide d’utilisation complet<br>ArduPlane 4.5.7 multi-profils VTOL</p>
+      <nav>
+        <a href="#demarrage">1. Démarrage &amp; prise en main</a>
+        <a href="#ecran-analyse">2. Écran Analyse</a>
+        <a href="#ecran-criteres">3. Éditeur de critères</a>
+        <a href="#ecran-profils">4. Profils &amp; paramètres</a>
+        <a href="#ecran-catalogue">5. Catalogue des métriques</a>
+        <a href="#ecran-lots">6. Lots &amp; fiche d’autorisation</a>
+        <a href="#statuts-seuils">7. Statuts, seuils &amp; exports</a>
+        <a href="#depannage">8. Dépannage rapide</a>
+      </nav>
+      <button class="print-btn" type="button" onclick="window.print()">Imprimer / Sauver en PDF</button>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <div class="eyebrow">DOCUMENTATION UTILISATEUR • FONCTIONNEMENT 100 % HORS LIGNE</div>
+        <h2>Guide d’utilisation — FastLog v2</h2>
+        <p>Analyseur de journaux DataFlash (.bin) ArduPlane 4.5.7 pour drones VTOL Quad et Octa coaxial, avec gestion des profils, seuils configurables, traitement par lots et fiche d’autorisation de vol.</p>
+      </div>
+
+      <section id="demarrage" class="doc-card">
+        <h2 class="sec-title">1. Démarrage &amp; prise en main</h2>
+        <h3>Lancer l’application Windows (AerialLog.exe)</h3>
+        <ol>
+          <li>Décompressez l’archive <code>AerialLog-Electron-portable.zip</code> dans un dossier (par exemple sur le Bureau). <strong>Ne lancez pas le programme directement depuis l’aperçu du fichier .zip.</strong></li>
+          <li>Ouvrez le dossier et double-cliquez sur <strong><code>AerialLog.exe</code></strong>.</li>
+          <li>Si Windows SmartScreen affiche un avertissement (exécutable interne non signé), cliquez sur <em>Informations complémentaires</em> → <em>Exécuter quand même</em>.</li>
+          <li>Dans le menu latéral gauche, sélectionnez <strong>FastLog</strong> (ou <strong>Hardware Report</strong> pour l’inventaire matériel).</li>
+        </ol>
+        <div class="callout">
+          <strong>Confidentialité &amp; mode hors ligne :</strong> toutes les analyses (<code>.bin</code>, <code>.param</code>, <code>.prf</code>) s’exécutent localement sur votre ordinateur. Aucune donnée de vol n’est envoyée sur Internet.
+        </div>
+        <h3>Thème Sombre / Clair</h3>
+        <p>L’interface s’ouvre par défaut en thème sombre aéronautique. Cliquez sur <strong>Thème clair</strong> (ou <strong>Thème sombre</strong>) en haut à droite de la barre FastLog pour basculer à tout moment (y compris sur les graphiques Plotly).</p>
+      </section>
+
+      <section id="ecran-analyse" class="doc-card">
+        <h2 class="sec-title">2. Écran Analyse</h2>
+        <p>C’est l’écran principal pour diagnostiquer un vol individuel à partir d’un fichier <code>.bin</code>.</p>
+        <h3>Étapes d’une analyse</h3>
+        <ol>
+          <li><strong>Choisir le profil de drone</strong> dans la liste déroulante <em>Profil</em> (par exemple <strong>VTOL Quad CAN</strong> ou <strong>VTOL Octa coaxial CAN</strong>). Le dernier profil utilisé est mémorisé automatiquement.</li>
+          <li><strong>Importer le journal <code>.bin</code></strong> : cliquez sur <em>Importer un .bin</em> ou glissez-déposez le fichier directement dans la zone pointillée. Vous pouvez également déposer ou charger la fiche de vol <code>.prf</code> associée (elle sera copiée en tête de l’export <code>.am</code>).</li>
+          <li>Si le <code>.bin</code> chargé possède un paramètre <code>Q_FRAME_CLASS</code> différent du profil sélectionné, une bannière <strong>Suggestion (PO-3)</strong> vous propose de basculer et réanalyser en un clic.</li>
+          <li><strong>Changer de profil sans réimporter</strong> : sélectionnez un autre profil et l’analyse se recalcule immédiatement en mémoire sans relire le fichier sur disque.</li>
+        </ol>
+        <h3>Lecture des résultats</h3>
+        <ul>
+          <li><strong>Bandeau KPI</strong> : affiche la durée du vol, le mode détecté (<code>transition</code> ou <code>vertical-only</code>), le taux de conformité global (<code>% OK</code>), l’état de conformité des paramètres (<code>pm</code>) et le nombre de repères MSG trouvés.</li>
+          <li><strong>Frise interactive des phases</strong> : visualise la chronologie du vol (<code>to</code>, <code>tr</code>, <code>cr_away</code>, <code>cr_ret</code>, <code>ab</code>, <code>la</code> ou <code>vclimb</code> / <code>vdesc</code>). <strong>Cliquez sur un segment de la frise</strong> pour filtrer uniquement les résultats de cette phase ; cliquez sur la pilule bleue pour tout réafficher.</li>
+          <li><strong>Cartes par section</strong> : chaque phase dispose de sa carte avec un liseré latéral coloré (vert si tout est OK, orange si WARN, rouge si ALERT) et des compteurs <code>OK / AL</code>.</li>
+          <li><strong>Filtres rapides</strong> : cochez <em>Afficher seulement les ALERT / WARN</em> pour isoler les anomalies, ou utilisez la barre de recherche par nom de métrique / clé <code>.am</code>.</li>
+          <li><strong>Courbe Plotly au clic</strong> : cliquez sur n’importe quelle ligne de métrique pour ouvrir le graphique temporel en bas de page. La fenêtre temporelle de la phase est surlignée en vert/cyan et les seuils <code>min</code> / <code>max</code> sont tracés en pointillés rouges.</li>
+          <li><strong>Paramètres comparés (section pm)</strong> : le tableau en bas liste les paramètres du log qui diffèrent de la référence du profil (<code>MISMATCH</code> ou <code>MISSING</code>).</li>
+          <li><strong>Exports</strong> : utilisez les boutons <strong><code>.am</code></strong>, <strong><code>CSV</code></strong> ou <strong><code>JSON</code></strong> en haut à droite, ou le bouton <strong>Exporter le rapport PDF</strong> de la barre Aerial Log.</li>
+        </ul>
+      </section>
+
+      <section id="ecran-criteres" class="doc-card">
+        <h2 class="sec-title">3. Éditeur de critères</h2>
+        <p>Permet d’activer/désactiver et d’ajuster les limites <code>Min</code> / <code>Max</code> de chaque métrique par section et par profil, sans toucher au code.</p>
+        <ul>
+          <li><strong>Onglets par section</strong> : filtrez sur une phase précise (<code>to</code>, <code>tr</code>, <code>ab</code>, <code>cr_away</code>, etc.) ou affichez <em>Toutes</em>.</li>
+          <li><strong>Comparaison entre profils</strong> : sélectionnez un profil dans <em>Comparer avec</em> pour remplir la colonne <em>Réf.</em> et repérer automatiquement les écarts marqués par le symbole <strong><code>≠</code></strong>.</li>
+          <li><strong>Édition directe &amp; validation</strong> : modifiez la case <em>Actif</em>, les bornes <em>Min</em> / <em>Max</em>, la sévérité (<code>ALERT</code> ou <code>WARN</code>) ou la <em>Note</em>. Si <code>Min ≥ Max</code>, la ligne passe en rouge et l’enregistrement est bloqué. Le libellé formaté (ex. <code>65&lt;_&lt;85 A</code>) est généré automatiquement.</li>
+          <li><strong>Ajouter un critère</strong> : en bas du tableau, choisissez une section et une métrique autorisée pour le profil (les métriques utilisant un rôle absent du profil ne sont pas proposées).</li>
+          <li><strong>Copier critères…</strong> : permet de copier tout ou partie des critères d’un profil (<em>De</em>) vers un autre (<em>Vers</em>), avec option d’écrasement.</li>
+          <li><strong>Enregistrer (version +1)</strong> : cliquez sur <em>Enregistrer</em> (marqué d’un <code>*</code> dès qu’une modification est en attente), saisissez l’auteur et un résumé de modification : la version du profil est incrémentée et ajoutée au <code>changelog</code>.</li>
+        </ul>
+      </section>
+
+      <section id="ecran-profils" class="doc-card">
+        <h2 class="sec-title">4. Gestion des profils &amp; paramètres de référence</h2>
+        <p>FastLog v2 gère jusqu’à <strong>3 profils indépendants</strong> simultanément (ex. Quad, Octa coaxial, 3e profil libre).</p>
+        <h3>Identité, sections, repères et rôles</h3>
+        <ul>
+          <li><strong>Actions profil</strong> : <em>Nouveau</em>, <em>Dupliquer</em>, <em>Renommer</em>, <em>Supprimer</em>, <em>Importer JSON</em>, <em>Exporter JSON</em> et <em>Réinitialiser</em> (retour aux fichiers embarqués).</li>
+          <li><strong>Sections actives</strong> : cochez/décochez les sections évaluées pour ce profil.</li>
+          <li><strong>Surcharge des repères</strong> : si un drone utilise un texte MSG ou une règle d’occurrence différente (<code>first</code>, <code>last</code>, <code>all</code>), renseignez la surcharge ici.</li>
+          <li><strong>Rôles logiques</strong> : associe les noms logiques (<code>bat_cruise</code>, <code>bat_vtol</code>, <code>arsp_pri</code>, <code>vtol_front</code>, <code>vtol_upper</code>, <code>esc_vtol</code>…) aux instances ou canaux RCOU/ESC réels du châssis.</li>
+        </ul>
+        <h3>Import des paramètres de référence &amp; dérivation des rôles</h3>
+        <ol>
+          <li>Cliquez sur <strong>Importer .param / .params / .bin</strong> pour charger un fichier Mission Planner (<code>.param</code>), QGroundControl (<code>.params</code>) ou un log <code>.bin</code> (bloc <code>PARM</code>).</li>
+          <li>Les motifs d’exclusion par défaut (calibrations capteurs, identifiants matériels, compteurs <code>STAT_*</code>…) sont automatiquement passés en mode <code>ignore</code> (éditables via le bouton <em>Exclusions par défaut</em>).</li>
+          <li>Un <strong>aperçu des différences</strong> (<code>AJOUTÉ</code>, <code>MODIFIÉ</code>, <code>SUPPRIMÉ</code>) et une <strong>proposition automatique des rôles</strong> (dérivée de <code>SERVOn_FUNCTION</code>, <code>Q_FRAME_CLASS</code>, <code>BATT_MONITOR</code>, <code>CAN_D1_UC_ESC_BM</code>…) s’affichent pour validation manuelle avant application.</li>
+          <li>Dans le tableau des paramètres, cliquez sur <em>Modifier</em> pour choisir le mode de comparaison : <code>exact</code>, <code>tolerance</code> (absolue ou <code>%</code>), <code>list</code> (plusieurs valeurs autorisées) ou <code>ignore</code>.</li>
+        </ol>
+      </section>
+
+      <section id="ecran-catalogue" class="doc-card">
+        <h2 class="sec-title">5. Catalogue des métriques</h2>
+        <p>Le catalogue regroupe les <strong>118 métriques</strong> partagées par tous les profils (110 issues de la v1 + métriques DroneCAN / coaxiales / <code>lane_switch</code>).</p>
+        <ul>
+          <li><strong><code>simple</code></strong> : statistique (<code>avg</code>, <code>max</code>, <code>min</code>, <code>absmax</code>, <code>first</code>, <code>last</code>, <code>range</code>) sur un champ via rôle (<code>role:bat_vtol:Volt</code>) ou message (<code>msg:POWR:null:Vcc</code>).</li>
+          <li><strong><code>group</code></strong> : statistique calculée sur chaque canal/instance d’un rôle puis agrégée (<code>avg</code>, <code>max</code>, <code>min</code>, <code>spread</code>).</li>
+          <li><strong><code>formula</code></strong> : expression arithmétique combinant d’autres métriques de la même section (ex. <code>(rcou_vtol_upper_avg - rcou_vtol_lower_avg) / 2</code>).</li>
+          <li><strong><code>computed</code></strong> : algorithmes avancés (<code>palier</code>, <code>track_delta</code>, <code>consperkm</code>, <code>ffh</code>, <code>para</code>…).</li>
+        </ul>
+        <p>Le formulaire en haut de l’onglet permet d’ajouter de nouvelles métriques <code>simple</code>, <code>group</code> ou <code>formula</code> sans modifier le code : elles deviennent aussitôt utilisables dans l’éditeur de critères.</p>
+      </section>
+
+      <section id="ecran-lots" class="doc-card">
+        <h2 class="sec-title">6. Traitement par lots &amp; fiche d’autorisation</h2>
+        <h3>Traitement par lots d’un dossier</h3>
+        <ol>
+          <li>Cliquez sur <strong>Choisir un dossier (.bin + .prf)</strong>. Dans <code>AerialLog.exe</code>, l’application scanne récursivement le dossier et écrit directement les <code>.am</code> sur disque à côté de chaque <code>.bin</code>.</li>
+          <li>Sélectionnez le <strong>Profil</strong> à appliquer, une date minimale optionnelle (<em>Depuis</em>), et cochez <em>Compléter les .am manquants</em> pour ne pas réécrire les vols déjà analysés.</li>
+          <li>Cliquez sur <strong>Lancer le lot</strong>. Les fichiers <code>.bin</code> sans fichier <code>.prf</code> associé sont ignorés et listés dans le rapport final.</li>
+        </ol>
+        <h3>Fiche d’autorisation de décollage</h3>
+        <p>Après un lot (ou en chargeant des fichiers <code>.am</code> via <em>Charger des .am</em>), renseignez les informations pilote/opérationnelles optionnelles et cliquez sur <strong>Générer la fiche</strong>. Vous pouvez ensuite l’afficher pour impression (<em>Ouvrir / Imprimer</em>) ou la sauvegarder en HTML.</p>
+      </section>
+
+      <section id="statuts-seuils" class="doc-card">
+        <h2 class="sec-title">7. Statuts, seuils &amp; format .am</h2>
+        <table>
+          <thead>
+            <tr><th>Statut</th><th>Signification</th><th>Écrit dans le <code>.am</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill ok">OK</span></td><td>Valeur strictement dans les limites (<code>min &lt; x &lt; max</code>)</td><td><code>clé : valeur</code> + <code>clé_a : OK</code></td></tr>
+            <tr><td><span class="pill alert">ALERT</span></td><td>Valeur hors limites avec sévérité ALERT</td><td><code>clé : valeur</code> + <code>clé_a : ALERT</code></td></tr>
+            <tr><td><span class="pill warn">WARN</span></td><td>Valeur hors limites avec sévérité WARN</td><td><code>clé : valeur</code> + <code>clé_a : WARN</code></td></tr>
+            <tr><td><span class="pill na">n/a</span></td><td>Aucun échantillon, rôle non défini dans le profil ou phase manquante</td><td><code>clé : n/a</code> (sans ligne <code>_a</code>)</td></tr>
+            <tr><td><span class="pill na">Désactivé</span></td><td>Critère désactivé ou section désactivée dans le profil</td><td>Absent du <code>.am</code></td></tr>
+          </tbody>
+        </table>
+        <p>Chaque export <code>.am</code> v2 conserve le contenu du <code>.prf</code> en tête, suivi de <code>fastlog_version</code>, <code>profile_id</code>, <code>profile_version</code>, du bloc <code>Time Reader</code> et des sections actives.</p>
+      </section>
+
+      <section id="depannage" class="doc-card">
+        <h2 class="sec-title">8. Dépannage rapide</h2>
+        <ul>
+          <li><strong>« Repères manquants / MISSING_PHASE »</strong> : un message MSG attendu (ex. <code>VTOL airbrake</code>) n’est pas présent dans le log. Vérifiez les repères dans l’onglet <em>Profils</em> ou la frise temporelle. Si <code>Mission: 2 WP</code> est absent (vol vertical pur), FastLog bascule automatiquement sur les phases <code>vclimb</code> et <code>vdesc</code>.</li>
+          <li><strong>Métriques coaxiales ou ESC affichées <code>n/a</code></strong> : c’est normal si le profil sélectionné (ex. Quad) ne définit pas les rôles <code>esc_vtol</code>, <code>vtol_upper</code> ou <code>vtol_lower</code>.</li>
+          <li><strong>Persistance des profils modifiés</strong> : dans <code>AerialLog.exe</code>, vos modifications sont sauvegardées automatiquement dans <code>%LOCALAPPDATA%\Aerial Log\FastLog-v2\workspace.json</code>. Utilisez <em>Exporter JSON</em> dans <em>Profils</em> pour partager un profil mis à jour avec votre équipe.</li>
+          <li><strong>Revenir aux profils d’origine</strong> : ouvrez l’onglet <em>Profils</em> et cliquez sur <strong>Réinitialiser</strong>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

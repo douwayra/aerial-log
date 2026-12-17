@@ -1,0 +1,185 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://aerial-log.local/schemas/metrics.schema.json",
+    "title": "FastLog metric catalog",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["metrics"],
+    "properties": {
+        "metrics": {
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    { "$ref": "#/definitions/simpleMetric" },
+                    { "$ref": "#/definitions/groupMetric" },
+                    { "$ref": "#/definitions/formulaMetric" },
+                    { "$ref": "#/definitions/computedMetric" }
+                ]
+            }
+        }
+    },
+    "definitions": {
+        "source": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["role", "field"],
+                    "properties": {
+                        "role": { "type": "string", "minLength": 1 },
+                        "field": { "type": "string", "minLength": 1 }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["message", "instance", "field"],
+                    "properties": {
+                        "message": { "type": "string", "minLength": 1 },
+                        "instance": { "type": ["integer", "null"], "minimum": 0 },
+                        "field": { "type": "string", "minLength": 1 }
+                    }
+                }
+            ]
+        },
+        "statistic": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind"],
+                    "properties": {
+                        "kind": { "enum": ["min", "max", "avg", "absmax", "first", "last", "range"] }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "reference"],
+                    "properties": {
+                        "kind": { "const": "devmax" },
+                        "reference": { "type": "number" }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "percentile"],
+                    "properties": {
+                        "kind": { "const": "percentile" },
+                        "percentile": { "type": "number", "minimum": 0, "maximum": 100 }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "edge", "seconds"],
+                    "properties": {
+                        "kind": { "const": "window_avg" },
+                        "edge": { "enum": ["start", "end"] },
+                        "seconds": { "type": "number", "exclusiveMinimum": 0 }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "operator", "value"],
+                    "properties": {
+                        "kind": { "const": "count" },
+                        "operator": { "enum": ["<", "<=", ">", ">=", "==", "!="] },
+                        "value": { "type": "number" }
+                    }
+                }
+            ]
+        },
+        "commonProperties": {
+            "type": "object",
+            "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "label": { "type": "string", "minLength": 1 },
+                "amKey": { "type": "string", "minLength": 1 },
+                "unit": { "type": "string" },
+                "scale": { "type": "number" },
+                "decimals": { "type": "integer", "minimum": 0, "maximum": 12 },
+                "sections": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": { "type": "string", "minLength": 1 }
+                },
+                "description": { "type": "string" }
+            }
+        },
+        "simpleMetric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "kind", "source", "stat", "sections"],
+            "properties": {
+                "id": { "$ref": "#/definitions/commonProperties/properties/id" },
+                "label": { "$ref": "#/definitions/commonProperties/properties/label" },
+                "amKey": { "$ref": "#/definitions/commonProperties/properties/amKey" },
+                "unit": { "$ref": "#/definitions/commonProperties/properties/unit" },
+                "scale": { "$ref": "#/definitions/commonProperties/properties/scale" },
+                "decimals": { "$ref": "#/definitions/commonProperties/properties/decimals" },
+                "sections": { "$ref": "#/definitions/commonProperties/properties/sections" },
+                "description": { "$ref": "#/definitions/commonProperties/properties/description" },
+                "kind": { "const": "simple" },
+                "source": { "$ref": "#/definitions/source" },
+                "stat": { "$ref": "#/definitions/statistic" }
+            }
+        },
+        "groupMetric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "kind", "source", "stat", "groupAgg", "sections"],
+            "properties": {
+                "id": { "$ref": "#/definitions/commonProperties/properties/id" },
+                "label": { "$ref": "#/definitions/commonProperties/properties/label" },
+                "amKey": { "$ref": "#/definitions/commonProperties/properties/amKey" },
+                "unit": { "$ref": "#/definitions/commonProperties/properties/unit" },
+                "scale": { "$ref": "#/definitions/commonProperties/properties/scale" },
+                "decimals": { "$ref": "#/definitions/commonProperties/properties/decimals" },
+                "sections": { "$ref": "#/definitions/commonProperties/properties/sections" },
+                "description": { "$ref": "#/definitions/commonProperties/properties/description" },
+                "kind": { "const": "group" },
+                "source": { "$ref": "#/definitions/source" },
+                "stat": { "$ref": "#/definitions/statistic" },
+                "groupAgg": { "enum": ["avg", "max", "min", "spread"] }
+            }
+        },
+        "formulaMetric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "kind", "expr", "sections"],
+            "properties": {
+                "id": { "$ref": "#/definitions/commonProperties/properties/id" },
+                "label": { "$ref": "#/definitions/commonProperties/properties/label" },
+                "amKey": { "$ref": "#/definitions/commonProperties/properties/amKey" },
+                "unit": { "$ref": "#/definitions/commonProperties/properties/unit" },
+                "scale": { "$ref": "#/definitions/commonProperties/properties/scale" },
+                "decimals": { "$ref": "#/definitions/commonProperties/properties/decimals" },
+                "sections": { "$ref": "#/definitions/commonProperties/properties/sections" },
+                "description": { "$ref": "#/definitions/commonProperties/properties/description" },
+                "kind": { "const": "formula" },
+                "expr": { "type": "string", "minLength": 1 }
+            }
+        },
+        "computedMetric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "kind", "fn", "sections"],
+            "properties": {
+                "id": { "$ref": "#/definitions/commonProperties/properties/id" },
+                "label": { "$ref": "#/definitions/commonProperties/properties/label" },
+                "amKey": { "$ref": "#/definitions/commonProperties/properties/amKey" },
+                "unit": { "$ref": "#/definitions/commonProperties/properties/unit" },
+                "scale": { "$ref": "#/definitions/commonProperties/properties/scale" },
+                "decimals": { "$ref": "#/definitions/commonProperties/properties/decimals" },
+                "sections": { "$ref": "#/definitions/commonProperties/properties/sections" },
+                "description": { "$ref": "#/definitions/commonProperties/properties/description" },
+                "kind": { "const": "computed" },
+                "fn": { "type": "string", "minLength": 1 }
+            }
+        }
+    }
+}

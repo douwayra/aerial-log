@@ -1,0 +1,161 @@
+{
+  "computedMarkers": ["altitude_peak"],
+  "markers": [
+    { "id": "armed", "text": "Throttle armed", "occurrence": "last", "before": "vtol_takeoff" },
+    { "id": "vtol_takeoff", "text": "1 VTOLTakeoff", "occurrence": "first", "after": "armed" },
+    { "id": "transition_start", "text": "Mission: 2 WP", "occurrence": "first", "after": "vtol_takeoff" },
+    { "id": "transition_end", "text": "Transition done", "occurrence": "first", "after": "transition_start" },
+    { "id": "cruise_start", "text": "Set airspeed", "occurrence": "first", "after": "transition_start" },
+    { "id": "payload_drop", "text": "SetServo", "occurrence": "last", "after": "cruise_start" },
+    { "id": "airbrake", "text": "VTOL airbrake", "occurrence": "last", "after": "cruise_start" },
+    { "id": "vtol_land", "text": "VTOL position2 started", "occurrence": "last", "after": "airbrake" },
+    { "id": "disarmed", "text": "Throttle disarmed", "occurrence": "last", "after": "armed" },
+    { "id": "lane_switch", "text": "lane switch", "occurrence": "all" }
+  ],
+  "sections": [
+    {
+      "id": "to",
+      "label": "VTOL TakeOff",
+      "order": 10,
+      "type": "markers",
+      "amPrefix": "to_",
+      "flightMode": "transition",
+      "start": { "markers": ["vtol_takeoff"], "strategy": "first-available" },
+      "end": { "markers": ["transition_start"], "strategy": "first-available" }
+    },
+    {
+      "id": "tr",
+      "label": "Transition",
+      "order": 20,
+      "type": "markers",
+      "amPrefix": "tr_",
+      "flightMode": "transition",
+      "start": { "markers": ["transition_start"], "strategy": "first-available" },
+      "end": { "markers": ["cruise_start", "transition_end"], "strategy": "max" }
+    },
+    {
+      "id": "cr_away",
+      "label": "Croisière aller",
+      "order": 30,
+      "type": "markers",
+      "amPrefix": "ca_",
+      "flightMode": "transition",
+      "condition": { "markerExists": "payload_drop" },
+      "start": { "markers": ["cruise_start", "transition_end"], "strategy": "max" },
+      "end": { "markers": ["payload_drop"], "strategy": "first-available" }
+    },
+    {
+      "id": "cr_ret",
+      "label": "Croisière retour",
+      "order": 40,
+      "type": "markers",
+      "amPrefix": "cr_",
+      "flightMode": "transition",
+      "start": { "markers": ["payload_drop", "cruise_start"], "strategy": "first-available" },
+      "end": { "markers": ["airbrake"], "strategy": "first-available" }
+    },
+    {
+      "id": "pr_away",
+      "label": "Palier aller",
+      "order": 50,
+      "type": "algorithm",
+      "amPrefix": "pa_",
+      "flightMode": "transition",
+      "algorithm": "plateau",
+      "sourceSection": "cr_away"
+    },
+    {
+      "id": "pr_ret",
+      "label": "Palier retour",
+      "order": 60,
+      "type": "algorithm",
+      "amPrefix": "pr_",
+      "flightMode": "transition",
+      "algorithm": "plateau",
+      "sourceSection": "cr_ret"
+    },
+    {
+      "id": "ab",
+      "label": "Airbrake",
+      "order": 70,
+      "type": "markers",
+      "amPrefix": "ab_",
+      "flightMode": "transition",
+      "start": { "markers": ["airbrake"], "strategy": "first-available" },
+      "end": { "markers": ["vtol_land"], "strategy": "first-available" }
+    },
+    {
+      "id": "la",
+      "label": "VTOL Landing",
+      "order": 80,
+      "type": "markers",
+      "amPrefix": "la_",
+      "flightMode": "transition",
+      "start": { "markers": ["vtol_land"], "strategy": "first-available" },
+      "end": { "markers": ["disarmed"], "strategy": "first-available" }
+    },
+    {
+      "id": "ff",
+      "label": "Vol complet",
+      "order": 90,
+      "type": "markers",
+      "amPrefix": "ff_",
+      "start": { "markers": ["vtol_takeoff"], "strategy": "first-available" },
+      "end": { "markers": ["disarmed"], "strategy": "first-available" }
+    },
+    {
+      "id": "fh",
+      "label": "Loin du home",
+      "order": 100,
+      "type": "algorithm",
+      "amPrefix": "fh_",
+      "algorithm": "far_from_home",
+      "sourceSection": "ff"
+    },
+    {
+      "id": "re",
+      "label": "Réponse (suivi consignes)",
+      "order": 110,
+      "type": "markers",
+      "amPrefix": "re_",
+      "start": { "markers": ["vtol_takeoff"], "strategy": "first-available" },
+      "end": { "markers": ["disarmed"], "strategy": "first-available" }
+    },
+    {
+      "id": "ch",
+      "label": "Marge parachute",
+      "order": 120,
+      "type": "markers",
+      "amPrefix": "ch_",
+      "start": { "markers": ["vtol_takeoff"], "strategy": "first-available" },
+      "end": { "markers": ["disarmed"], "strategy": "first-available" }
+    },
+    {
+      "id": "pm",
+      "label": "Paramètres",
+      "order": 130,
+      "type": "params",
+      "amPrefix": "pm_"
+    },
+    {
+      "id": "vclimb",
+      "label": "VTOL Climb",
+      "order": 140,
+      "type": "markers",
+      "amPrefix": "vc_",
+      "flightMode": "vertical-only",
+      "start": { "markers": ["armed"], "strategy": "first-available" },
+      "end": { "markers": ["altitude_peak"], "strategy": "first-available" }
+    },
+    {
+      "id": "vdesc",
+      "label": "VTOL Descent",
+      "order": 150,
+      "type": "markers",
+      "amPrefix": "vd_",
+      "flightMode": "vertical-only",
+      "start": { "markers": ["altitude_peak"], "strategy": "first-available" },
+      "end": { "markers": ["disarmed"], "strategy": "first-available" }
+    }
+  ]
+}

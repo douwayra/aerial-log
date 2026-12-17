@@ -1,0 +1,33 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://aerial-log.local/schemas/criterion.schema.json",
+    "title": "FastLog profile criterion",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["section", "metric", "min", "max", "enabled", "severity"],
+    "properties": {
+        "section": {
+            "type": "string",
+            "minLength": 1
+        },
+        "metric": {
+            "type": "string",
+            "minLength": 1
+        },
+        "min": {
+            "type": ["number", "null"]
+        },
+        "max": {
+            "type": ["number", "null"]
+        },
+        "enabled": {
+            "type": "boolean"
+        },
+        "severity": {
+            "enum": ["ALERT", "WARN"]
+        },
+        "note": {
+            "type": "string"
+        }
+    }
+}

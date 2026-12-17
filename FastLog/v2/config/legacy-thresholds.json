@@ -1,0 +1,978 @@
+{
+  "status": "inventory-only-not-an-active-profile",
+  "source": "../../FastLog.js",
+  "thresholds": [
+    {
+      "section": "pr",
+      "metric": "palier_tas",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "pr",
+      "metric": "palier_eas",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "pr",
+      "metric": "palier_gsp",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "pr",
+      "metric": "palier_equivalent2true",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "pr",
+      "metric": "aetr_Elev_max",
+      "min": null,
+      "max": 2100
+    },
+    {
+      "section": "pr",
+      "metric": "aetr_Elev_avg",
+      "min": 0,
+      "max": 1100
+    },
+    {
+      "section": "pr",
+      "metric": "att_pitch_avg",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "section": "pr",
+      "metric": "att_pitch_max",
+      "min": null,
+      "max": 16
+    },
+    {
+      "section": "pr",
+      "metric": "batt0_curr_avg",
+      "min": 19,
+      "max": 27
+    },
+    {
+      "section": "pr",
+      "metric": "ctun_ThO_avg",
+      "min": 60,
+      "max": 77
+    },
+    {
+      "section": "pr",
+      "metric": "ctun_ThO_max",
+      "min": null,
+      "max": 99
+    },
+    {
+      "section": "pr",
+      "metric": "att_Des-h_max_d",
+      "min": -15,
+      "max": 15
+    },
+    {
+      "section": "to",
+      "metric": "batt1_volt_min",
+      "min": 45,
+      "max": null
+    },
+    {
+      "section": "to",
+      "metric": "batt1_curr_max",
+      "min": null,
+      "max": 250
+    },
+    {
+      "section": "to",
+      "metric": "batt1_curr_avg",
+      "min": null,
+      "max": 160
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C5_max",
+      "min": null,
+      "max": 1980
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C5_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C6_max",
+      "min": null,
+      "max": 1980
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C6_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C7_max",
+      "min": null,
+      "max": 1980
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C7_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C8_max",
+      "min": null,
+      "max": 1980
+    },
+    {
+      "section": "to",
+      "metric": "rcou_C8_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_backC6C8_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_frontC5C7_avg",
+      "min": 1550,
+      "max": 1850
+    },
+    {
+      "section": "to",
+      "metric": "rcou_motordeseq_avg",
+      "min": -100,
+      "max": 200
+    },
+    {
+      "section": "to",
+      "metric": "qtun_CRt_max",
+      "min": null,
+      "max": 3.4
+    },
+    {
+      "section": "to",
+      "metric": "qtun_CRt_avg",
+      "min": 1.8,
+      "max": 2.2
+    },
+    {
+      "section": "to",
+      "metric": "qtun_ThO_max",
+      "min": null,
+      "max": 0.85
+    },
+    {
+      "section": "to",
+      "metric": "qtun_ThO_avg",
+      "min": 0.35,
+      "max": 0.65
+    },
+    {
+      "section": "to",
+      "metric": "qtun_ThH_est",
+      "min": 0.1,
+      "max": 0.45
+    },
+    {
+      "section": "la",
+      "metric": "batt1_volt_min",
+      "min": 41.2,
+      "max": null
+    },
+    {
+      "section": "la",
+      "metric": "batt1_curr_max",
+      "min": null,
+      "max": 250
+    },
+    {
+      "section": "la",
+      "metric": "batt1_curr_avg",
+      "min": null,
+      "max": 160
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C5_max",
+      "min": null,
+      "max": 1940
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C5_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C6_max",
+      "min": null,
+      "max": 1940
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C6_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C7_max",
+      "min": null,
+      "max": 1940
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C7_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C8_max",
+      "min": null,
+      "max": 1940
+    },
+    {
+      "section": "la",
+      "metric": "rcou_C8_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_backC6C8_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_frontC5C7_avg",
+      "min": 1300,
+      "max": 1800
+    },
+    {
+      "section": "la",
+      "metric": "rcou_motordeseq_avg",
+      "min": -100,
+      "max": 200
+    },
+    {
+      "section": "la",
+      "metric": "qtun_CRt_max",
+      "min": null,
+      "max": 0.8
+    },
+    {
+      "section": "la",
+      "metric": "qtun_CRt_avg",
+      "min": -2,
+      "max": 0
+    },
+    {
+      "section": "la",
+      "metric": "qtun_ThO_max",
+      "min": null,
+      "max": 0.75
+    },
+    {
+      "section": "la",
+      "metric": "qtun_ThO_avg",
+      "min": 0.2,
+      "max": 0.55
+    },
+    {
+      "section": "la",
+      "metric": "qtun_CRt_min",
+      "min": -3.8,
+      "max": null
+    },
+    {
+      "section": "tr",
+      "metric": "batt0_curr_max",
+      "min": 65,
+      "max": 85
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C5_max",
+      "min": null,
+      "max": 1948
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C5_avg",
+      "min": 1200,
+      "max": 1850
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C6_max",
+      "min": null,
+      "max": 1948
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C6_avg",
+      "min": 1200,
+      "max": 1850
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C7_max",
+      "min": null,
+      "max": 1948
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C7_avg",
+      "min": 1200,
+      "max": 1850
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C8_max",
+      "min": null,
+      "max": 1948
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_C8_avg",
+      "min": 1200,
+      "max": 1850
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_backC6C8_avg",
+      "min": 1200,
+      "max": 1750
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_frontC5C7_avg",
+      "min": 1200,
+      "max": 1750
+    },
+    {
+      "section": "tr",
+      "metric": "rcou_motordeseq_avg",
+      "min": -100,
+      "max": 200
+    },
+    {
+      "section": "tr",
+      "metric": "transition_alt",
+      "min": 63,
+      "max": 110
+    },
+    {
+      "section": "tr",
+      "metric": "transition_time",
+      "min": 10,
+      "max": 18
+    },
+    {
+      "section": "ab",
+      "metric": "batt0_curr_max",
+      "min": null,
+      "max": 45
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C5_max",
+      "min": null,
+      "max": 1850
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C5_avg",
+      "min": 1150,
+      "max": 1650
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C6_max",
+      "min": null,
+      "max": 1850
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C6_avg",
+      "min": 1150,
+      "max": 1650
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C7_max",
+      "min": null,
+      "max": 1850
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C7_avg",
+      "min": 1150,
+      "max": 1650
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C8_max",
+      "min": null,
+      "max": 1850
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_C8_avg",
+      "min": 1150,
+      "max": 1650
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_backC6C8_avg",
+      "min": 1150,
+      "max": 1450
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_frontC5C7_avg",
+      "min": 1150,
+      "max": 1450
+    },
+    {
+      "section": "ab",
+      "metric": "rcou_motordeseq_avg",
+      "min": -100,
+      "max": 200
+    },
+    {
+      "section": "ab",
+      "metric": "transition_time",
+      "min": 10,
+      "max": 18
+    },
+    {
+      "section": "cr",
+      "metric": "arsp_airspeed_avg",
+      "min": 22.2,
+      "max": 26
+    },
+    {
+      "section": "cr",
+      "metric": "arsp_airspeed_min",
+      "min": 19.8,
+      "max": null
+    },
+    {
+      "section": "cr",
+      "metric": "arsp_airspeed_max",
+      "min": null,
+      "max": 30
+    },
+    {
+      "section": "cr",
+      "metric": "arsp_delta_phasebeginning_30s",
+      "min": -0.6,
+      "max": 0.6
+    },
+    {
+      "section": "cr",
+      "metric": "arsp_delta_phaseending_30s",
+      "min": -0.6,
+      "max": 0.6
+    },
+    {
+      "section": "cr",
+      "metric": "att_roll_avg",
+      "min": -3.5,
+      "max": 3.5
+    },
+    {
+      "section": "cr",
+      "metric": "att_|roll|_max",
+      "min": null,
+      "max": 35
+    },
+    {
+      "section": "cr",
+      "metric": "att_pitch_avg",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "section": "cr",
+      "metric": "att_pitch_max",
+      "min": null,
+      "max": 16
+    },
+    {
+      "section": "cr",
+      "metric": "batt0_curr_avg",
+      "min": 15,
+      "max": 33
+    },
+    {
+      "section": "cr",
+      "metric": "batt1_curr_avg",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "cr",
+      "metric": "batt1_curr_max",
+      "min": null,
+      "max": 4
+    },
+    {
+      "section": "cr",
+      "metric": "gps0_sats_min",
+      "min": 10,
+      "max": null
+    },
+    {
+      "section": "cr",
+      "metric": "gps1_sats_min",
+      "min": 10,
+      "max": null
+    },
+    {
+      "section": "cr",
+      "metric": "rcou_c1_avg",
+      "min": 1470,
+      "max": 1530
+    },
+    {
+      "section": "cr",
+      "metric": "rcou_|c1|_max",
+      "min": 1380,
+      "max": 1620
+    },
+    {
+      "section": "cr",
+      "metric": "rcou_c2+c4/2_avg",
+      "min": 1475,
+      "max": 1525
+    },
+    {
+      "section": "cr",
+      "metric": "vibe_X_max",
+      "min": null,
+      "max": 5
+    },
+    {
+      "section": "cr",
+      "metric": "vibe_Y_max",
+      "min": null,
+      "max": 5
+    },
+    {
+      "section": "cr",
+      "metric": "vibe_Z_max",
+      "min": null,
+      "max": 12
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_volt_min",
+      "min": 42,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_curr_max",
+      "min": null,
+      "max": 85
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_curr_avg",
+      "min": 19,
+      "max": 29
+    },
+    {
+      "section": "ff",
+      "metric": "batt1_curr_max",
+      "min": null,
+      "max": 250
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_currTot",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "batt1_currTot",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_consperkm",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "batt0+1_consperkm",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "batt0_last_volt",
+      "min": 43,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "gps0_sats_min",
+      "min": 10,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "gps1_sats_min",
+      "min": 10,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "pm_load_max",
+      "min": null,
+      "max": 52
+    },
+    {
+      "section": "ff",
+      "metric": "pm_InternalErrors",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "ff",
+      "metric": "powr_Vcc_min",
+      "min": 5.05,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "powr_Vcc_avg",
+      "min": 5.1,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "powr_Vservo_min",
+      "min": 4.8,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "powr_Vservo_avg",
+      "min": 4.95,
+      "max": null
+    },
+    {
+      "section": "ff",
+      "metric": "vibe0_VibeX_max",
+      "min": null,
+      "max": 35
+    },
+    {
+      "section": "ff",
+      "metric": "vibe0_VibeY_max",
+      "min": null,
+      "max": 35
+    },
+    {
+      "section": "ff",
+      "metric": "vibe0_VibeZ_max",
+      "min": null,
+      "max": 45
+    },
+    {
+      "section": "ff",
+      "metric": "arspd0_Temp_max",
+      "min": null,
+      "max": 45
+    },
+    {
+      "section": "ff",
+      "metric": "XKF4_SV_max",
+      "min": null,
+      "max": 0.7
+    },
+    {
+      "section": "ff",
+      "metric": "XKF4_SP_max",
+      "min": null,
+      "max": 0.7
+    },
+    {
+      "section": "ff",
+      "metric": "XKF4_SH_max",
+      "min": null,
+      "max": 0.7
+    },
+    {
+      "section": "ff",
+      "metric": "XKF4_SM_max",
+      "min": null,
+      "max": 0.7
+    },
+    {
+      "section": "ff",
+      "metric": "XKF4_SVT_max",
+      "min": null,
+      "max": 0.75
+    },
+    {
+      "section": "fh",
+      "metric": "ffh_start",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "fh",
+      "metric": "ffh_end",
+      "min": null,
+      "max": null
+    },
+    {
+      "section": "fh",
+      "metric": "rfnd_Dist_min",
+      "min": 70,
+      "max": null
+    },
+    {
+      "section": "fh",
+      "metric": "rfnd_Dist_min_2s",
+      "min": 70,
+      "max": null
+    },
+    {
+      "section": "fh",
+      "metric": "terr_CHeight_min",
+      "min": 70,
+      "max": null
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C1delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C2delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C4delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C6delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C7delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C8delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "fh",
+      "metric": "RCIN_C13delta_ms",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Pitch_avg",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Pitch_abs_avg",
+      "min": null,
+      "max": 2
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Pitch_maxdelta",
+      "min": null,
+      "max": 14
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Roll_avg",
+      "min": -3,
+      "max": 3
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Roll_abs_avg",
+      "min": null,
+      "max": 6
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Roll_maxdelta",
+      "min": null,
+      "max": 32
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-h_avg",
+      "min": -2,
+      "max": 2
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-h_abs_avg",
+      "min": null,
+      "max": 5
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-h_maxdelta",
+      "min": null,
+      "max": 20
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-sp_avg",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-sp_abs_avg",
+      "min": null,
+      "max": 3
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-sp_maxdelta",
+      "min": null,
+      "max": 5
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Yaw_avg",
+      "min": -5,
+      "max": 5
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Yaw_abs_avg",
+      "min": null,
+      "max": 10
+    },
+    {
+      "section": "re",
+      "metric": "att_Des-Yaw_maxdelta",
+      "min": null,
+      "max": 30
+    },
+    {
+      "section": "ch",
+      "metric": "tecs_dh_min",
+      "min": -6,
+      "max": null
+    },
+    {
+      "section": "ch",
+      "metric": "xkf1_VD_max",
+      "min": null,
+      "max": 6
+    },
+    {
+      "section": "ch",
+      "metric": "fpar_sinktime_max",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "ch",
+      "metric": "para_vtolsink_max",
+      "min": null,
+      "max": 4
+    },
+    {
+      "section": "ch",
+      "metric": "para_cvtol_max",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "ch",
+      "metric": "para_altdelta_max",
+      "min": null,
+      "max": 40
+    },
+    {
+      "section": "ch",
+      "metric": "para_calt_max",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "ch",
+      "metric": "para_xt_max",
+      "min": null,
+      "max": 1000
+    },
+    {
+      "section": "ch",
+      "metric": "para_cxt_max",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "ch",
+      "metric": "para_motcur_min",
+      "min": 25,
+      "max": null
+    },
+    {
+      "section": "ch",
+      "metric": "para_cmot_max",
+      "min": null,
+      "max": 1
+    },
+    {
+      "section": "pm",
+      "metric": "Warnings",
+      "min": null,
+      "max": 1
+    }
+  ]
+}
